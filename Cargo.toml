@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/moonbase2090/lumen-protocol"
+publish = false
+
+[workspace.dependencies]
+prismattyc-core = { git = "https://github.com/moonbase2090/Prismattyc", rev = "bd7d637615516590853f66b60fff86702b2deabb" }
+prismattyc-emulator = { git = "https://github.com/moonbase2090/Prismattyc", rev = "bd7d637615516590853f66b60fff86702b2deabb" }
+prismattyc-render = { git = "https://github.com/moonbase2090/Prismattyc", rev = "bd7d637615516590853f66b60fff86702b2deabb" }
+graphite-core = { git = "https://github.com/moonbase2090/graphite", rev = "546e63aa26dd3bf52bac07628dc9629c20140f93" }
+lunatui-core = { git = "https://github.com/moonbase2090/lunatui", rev = "e2fadaf9990673ce0ca51915003178d2a37e49e1" }
+
+[workspace.lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[patch.crates-io]
+portable-pty = { git = "https://github.com/moonbase2090/Prismattyc", rev = "bd7d637615516590853f66b60fff86702b2deabb" }

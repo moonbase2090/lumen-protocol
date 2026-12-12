@@ -1,0 +1,44 @@
+Third-party material bundled in this repository
+
+IBM Plex Mono Regular
+  Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex".
+  Licensed under the SIL Open Font License, Version 1.1. The license text is
+  in crates/lumen-term/assets/fonts/OFL.txt.
+  Source: https://github.com/IBM/plex, revision 71f558992315a12ca1f06a2215d57962a1992162
+  File: crates/lumen-term/assets/fonts/IBMPlexMono-Regular.ttf, unmodified
+  SHA-256: 7c6fbddca4b700be918f5f6183d9bd4464fa427fe435f0b480d77fe2bb8c5a43
+  Use: the pinned face of the headless rasteriser and the pixel oracle.
+
+IBM Plex Sans Regular
+  Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex".
+  Licensed under the SIL Open Font License, Version 1.1. The license text is
+  in crates/lumen-term/assets/fonts/OFL.txt.
+  Source: https://github.com/IBM/plex, revision 71f558992315a12ca1f06a2215d57962a1992162
+  File: crates/lumen-term/assets/fonts/IBMPlexSans-Regular.ttf, unmodified
+  SHA-256: 975dcda37d80f038dcd143c22e33ca2d97a0cc5a929aace1c749153b0fe1afa5
+  Use: the proportional face for paragraph and heading text in rich blocks.
+
+Noto Sans CJK SC Regular (subset)
+  Copyright 2014-2021 Adobe (http://www.adobe.com/). Noto is a trademark of Google Inc.
+  Licensed under the SIL Open Font License, Version 1.1. The license text is
+  in crates/lumen-term/assets/fonts/OFL-NotoSansCJK.txt.
+  Source: https://github.com/notofonts/noto-cjk, revision 165c01b46ea533872e002e0785ff17e44f6d97d8,
+  file Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf (SHA-256
+  2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b)
+  File: crates/lumen-term/assets/fonts/NotoSansCJK-Subset-Regular.otf, reduced to 13,457
+  characters and unhinted by scripts/subset-cjk-font.py; no other change.
+  SHA-256: bdbdf882cee25de38f930f0f474e1441244fd408572cf83e68f7a527e3334d38
+  Use: the fallback for Chinese, Japanese and Korean characters the monospace face lacks.
+
+IBM Plex Math Regular
+  Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex".
+  Licensed under the SIL Open Font License, Version 1.1. The license text is
+  in crates/lumen-term/assets/fonts/OFL.txt.
+  Source: https://github.com/IBM/plex, release @ibm/plex-math@1.1.0 (revision
+  1da12f02587b630c07e92692d21492d722f53614), file
+  ibm-plex-math/fonts/complete/otf/IBMPlexMath-Regular.otf of ibm-plex-math.zip
+  (SHA-256 d85ed404394ced3a79a519af24611acdee9cc0483363c07cd5ac0656c06db42a)
+  File: crates/lumen-term/assets/fonts/IBMPlexMath-Regular.otf, unmodified
+  SHA-256: 55b36d7d83fe8d319c02bb0dc63749e12a96c910c3aab4e7aaa18b7c176e4d2a
+  Use: the fallback for the brackets of visible escapes (U+27E8 and U+27E9),
+  which the monospace face lacks.

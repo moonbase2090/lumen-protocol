@@ -1,0 +1,178 @@
+# Admission vectors for vector drawing (spec/v0/drawing.md#draw.admission).
+#
+# One vector per line: name, expect, block, then optional limit overrides and
+# the ops, space separated.
+#
+#   expect    ok, or the refusal kind: too_many_ops, too_many_elements,
+#             op_too_complex, too_many_segments, over_work, over_memory
+#   block     WIDTHxHEIGHT in pixels
+#   override  NAME=VALUE: a budget limit from drawing.md#draw.limits in place
+#             of its default (max_ops, max_elements, max_op_segments,
+#             max_segments, max_work, max_bytes). Unlisted limits keep the
+#             defaults of this revision: 4096 ops, 1048576 elements, 4194304
+#             segments per op, 8388608 segments, 250000000 ns of work (250
+#             ms of the reference core), 256 MiB. A vector that tests a
+#             boundary states the limit it tests, so it does not move when a
+#             default does.
+#   ops       COUNT*SHAPE adds COUNT ops of that shape, in order. Every op is a
+#             fill by the non-zero rule with a solid colour unless the shape
+#             says otherwise. Coordinates are whole pixels.
+#
+# Shapes, with what each counts under drawing.md#draw.list:
+#
+#   rect:X,Y,W,H      one rect expansion: 5 elements, 6 segments
+#   grect:X,Y,W,H,N   the same rect painted with a linear gradient of N stops
+#                     (paint weight 1 + N)
+#   poly:N            a move then N-1 lines, every point inside the square
+#                     0..63: N elements, N segments
+#   curvy:Q,L         a move to (1,1), then Q quads through the control point
+#                     (600000,1) back to (1,1), each cut into the 1024-piece
+#                     cap, then L lines inside 0..63: 1+Q+L elements and
+#                     1+1024Q+L segments
+#   rects:K           one op holding K rect expansions of rect:0,0,1,1:
+#                     5K elements, 6K segments
+#   arcs:K            one op holding K full-turn arcs of radius 0 centred at
+#                     (8,8): each a move (the first) or a line, then four
+#                     cubics of one piece each: 5K elements, 5K segments
+#
+# Strokes, solid colour. W is the width and M the miter limit in raw units
+# (1/256 px); JOIN is miter, round or bevel and CAP butt, round or square:
+#
+#   sline:X0,Y0,X1,Y1,W,JOIN,CAP,M  a stroke of a move and a line: P = 2, S = 1
+#   spoly:N,W,JOIN,CAP,M  a stroke of a move then N-1 lines inside 0..63:
+#                     P = N, S = 1
+#   sclosed:N,W,JOIN,CAP,M  the same, then a close: P = N + 2, S = 2
+#
+# A stroke counts P * (4 + J) + S * 2C segments (drawing.md#draw.list): J is 4
+# miter, 3 bevel, D round; C is 0 butt, 4 square, D round. D is 8 for a radius
+# floor(W / 2) up to 840 raw at the default tolerance, and 16 from 841 to 3330.
+#
+#   spoly:8192 miter butt   8192 * 8 = 65536            spoly:8193: 65544
+#   spoly:9361 bevel square 9361 * 7 + 2 * 4 = 65535    spoly:9362: 65542
+#   spoly:5460 W=768 round round (D 8)  5460 * 12 + 2 * 8 = 65536
+#                                                       spoly:5461: 65548
+#   sline W=1680 round butt  (r 840, D 8)   2 * 12 = 24
+#   sline W=1682 round butt  (r 841, D 16)  2 * 20 = 40
+#   sline W=1680 bevel round (D 8)   2 * 7 + 2 * 8 = 30
+#   sline W=1682 bevel round (D 16)  2 * 7 + 2 * 16 = 46
+#   sclosed:4 miter square   6 * 8 + 2 * 2 * 4 = 64
+#
+# Reach, for a stroke's bounds: half = floor((W + 1) / 2), reach =
+# ceil(half * k / 256) + 1 raw unit, k = max(M, 512) for miter, 512 for a
+# square cap, else 256.
+#
+# Work, in nanoseconds of the reference core (drawing.md#draw.admission):
+#
+#   work = ceil((946632 * ops + 3255 * segments + 211 * scan + 702 * shade)
+#               / 100)
+#
+# ops counts every op of the list; segments, scan and shade are summed over
+# the ops costed so far. An op's shade is its columns times its rows times
+# its paint weight. Its scan is the smaller of its segments times its rows
+# and the sum, over its path elements, of: a move, the op's rows; a line,
+# ceil(|dy|) + 1; a curve, ceil of the vertical length of its control
+# polygon, plus its pieces; a close, twice the op's rows. For a stroke that
+# sum is doubled, plus its segments times (2 * ceil(reach / 256) + 2).
+#
+# rect:10,10,10,10 in a 100x100 block: 1 op, 6 segments, 10 columns and 10
+# rows; scan min(6 * 10, 10 + 1 + 11 + 1 + 20) = 43; shade 100:
+#   ceil((946632 + 19530 + 9073 + 70200) / 100) = 10455
+# rect:-5,-5,10,10 is clipped to 5 columns and 5 rows; scan min(30, 28) = 28:
+#   ceil((946632 + 19530 + 5908 + 17550) / 100) = 9897
+# grect:10,10,10,10,4 has paint weight 5, so shade 500:
+#   ceil((946632 + 19530 + 9073 + 351000) / 100) = 13263
+# 2*rect:10,10,10,10: 2 ops, 12 segments, scan 86, shade 200: 20909
+# The stroke vectors' estimates follow from the same rule: miter M=2560 butt
+# 23494, miter M=256 butt 11729, bevel square 12051, round butt 11226.
+# rect:0,0,4096,4096 in a 4096x4096 block: 117820295. rect:0,0,16384,16384
+# in a 16384x16384 block: 1884564851, over the 250 ms default.
+#
+# The weights are the proposed values of this revision. When they are
+# refitted, the work vectors are restated with them.
+#
+# Memory: a 4096x4096 surface is 64 MiB (67108864 bytes) and a 1024x1024 one
+# 4 MiB. Only the surface is used for a memory boundary here: the rest of the
+# charge depends on the rasterizer's scratch, which the format does not fix.
+
+# Ops: max_ops at its default.
+ops-at-limit ok 64x64 4096*rect:0,0,1,1
+ops-over-limit too_many_ops 64x64 4097*rect:0,0,1,1
+ops-checked-first too_many_ops 64x64 max_work=1 4097*rect:0,0,1,1
+
+# Elements: max_elements, in one op and across ops, at 65536 and at the
+# default.
+elements-at-limit ok 64x64 max_elements=65536 1*poly:65536
+elements-over-limit too_many_elements 64x64 max_elements=65536 1*poly:65537
+elements-across-ops-at-limit ok 64x64 max_elements=65536 2*poly:32768
+elements-across-ops-over-limit too_many_elements 64x64 max_elements=65536 1*poly:32768 1*poly:32769
+elements-at-default ok 64x64 1*poly:1048576
+elements-over-default too_many_elements 64x64 1*poly:1048577
+
+# Segments of one op: max_op_segments at 65536.
+op-segments-at-limit ok 64x64 max_op_segments=65536 1*curvy:63,1023
+op-segments-over-limit op_too_complex 64x64 max_op_segments=65536 1*curvy:63,1024
+op-segments-curves-only-over op_too_complex 64x64 max_op_segments=65536 1*curvy:64,0
+
+# Segments of the list: max_segments at 262144.
+segments-at-limit ok 64x64 max_segments=262144 4*curvy:63,1023
+segments-over-limit too_many_segments 64x64 max_segments=262144 5*curvy:63,1023
+
+# Fixed-size expansions count as the elements and segments they expand to.
+rects-under-both ok 64x64 max_elements=65536 max_op_segments=65536 1*rects:10922
+rects-elements-fit-segments-over op_too_complex 64x64 max_elements=65536 max_op_segments=65536 1*rects:13107
+rects-elements-over too_many_elements 64x64 max_elements=65536 max_op_segments=65536 1*rects:13108
+arcs-at-element-limit ok 64x64 max_elements=65536 1*arcs:13107
+arcs-over-element-limit too_many_elements 64x64 max_elements=65536 1*arcs:13108
+
+# The first limit found exceeded is the one given, op by op in paint order.
+op-limit-before-later-elements op_too_complex 64x64 max_elements=65536 max_op_segments=65536 1*curvy:64,0 1*poly:65536
+elements-before-later-op-limit too_many_elements 64x64 max_elements=65536 max_op_segments=65536 1*poly:65536 1*curvy:64,0
+
+# Work, in nanoseconds, at lowered limits, and at the default.
+work-at-limit ok 100x100 max_work=10455 1*rect:10,10,10,10
+work-over-limit over_work 100x100 max_work=10454 1*rect:10,10,10,10
+work-clipped-at-limit ok 100x100 max_work=9897 1*rect:-5,-5,10,10
+work-clipped-over-limit over_work 100x100 max_work=9896 1*rect:-5,-5,10,10
+work-gradient-at-limit ok 100x100 max_work=13263 1*grect:10,10,10,10,4
+work-gradient-over-limit over_work 100x100 max_work=13262 1*grect:10,10,10,10,4
+work-two-ops-at-limit ok 100x100 max_work=20909 2*rect:10,10,10,10
+work-two-ops-over-limit over_work 100x100 max_work=20908 2*rect:10,10,10,10
+work-default-over over_work 16384x16384 1*rect:0,0,16384,16384
+
+# Memory, and work checked before memory.
+memory-small-block ok 1024x1024 1*rect:0,0,1,1
+memory-surface-under-default ok 4096x4096 1*rect:0,0,1,1
+memory-surface-over-lowered over_memory 4096x4096 max_bytes=67108863 1*rect:0,0,1,1
+memory-small-surface-over-lowered over_memory 1024x1024 max_bytes=4194303 1*rect:0,0,1,1
+memory-surface-over-default over_memory 16384x16384 1*rect:0,0,1,1
+work-fits-memory-does-not over_memory 4096x4096 max_bytes=67108863 1*rect:0,0,4096,4096
+work-checked-before-memory over_work 4096x4096 max_work=117820294 max_bytes=67108863 1*rect:0,0,4096,4096
+
+# Strokes: each join and cap at a per-op segment limit of 65536.
+stroke-miter-butt-at-limit ok 64x64 max_op_segments=65536 1*spoly:8192,256,miter,butt,2560
+stroke-miter-butt-over-limit op_too_complex 64x64 max_op_segments=65536 1*spoly:8193,256,miter,butt,2560
+stroke-bevel-square-at-limit ok 64x64 max_op_segments=65536 1*spoly:9361,256,bevel,square,2560
+stroke-bevel-square-over-limit op_too_complex 64x64 max_op_segments=65536 1*spoly:9362,256,bevel,square,2560
+stroke-round-at-limit ok 64x64 max_op_segments=65536 1*spoly:5460,768,round,round,2560
+stroke-round-over-limit op_too_complex 64x64 max_op_segments=65536 1*spoly:5461,768,round,round,2560
+
+# Strokes: the disc sides of a round join and cap step at the table's edge.
+stroke-round-join-disc-8 ok 100x100 max_op_segments=24 1*sline:10,10,20,10,1680,round,butt,2560
+stroke-round-join-disc-16 op_too_complex 100x100 max_op_segments=24 1*sline:10,10,20,10,1682,round,butt,2560
+stroke-round-join-disc-16-fits ok 100x100 max_op_segments=40 1*sline:10,10,20,10,1682,round,butt,2560
+stroke-round-cap-disc-8 ok 100x100 max_op_segments=30 1*sline:10,10,20,10,1680,bevel,round,2560
+stroke-round-cap-disc-16 op_too_complex 100x100 max_op_segments=30 1*sline:10,10,20,10,1682,bevel,round,2560
+
+# Strokes: a close starts a subpath, which gets two more caps.
+stroke-closed-at-limit ok 64x64 max_op_segments=64 1*sclosed:4,256,miter,square,2560
+stroke-closed-over-limit op_too_complex 64x64 max_op_segments=63 1*sclosed:4,256,miter,square,2560
+
+# Strokes: work, in nanoseconds, over the rows and columns of the reach.
+stroke-miter-reach-at-limit ok 100x100 max_work=23494 1*sline:10,50,20,50,1024,miter,butt,2560
+stroke-miter-reach-over-limit over_work 100x100 max_work=23493 1*sline:10,50,20,50,1024,miter,butt,2560
+stroke-low-miter-limit-reaches-two-at-limit ok 100x100 max_work=11729 1*sline:10,50,20,50,1024,miter,butt,256
+stroke-low-miter-limit-reaches-two-over-limit over_work 100x100 max_work=11728 1*sline:10,50,20,50,1024,miter,butt,256
+stroke-square-cap-reach-at-limit ok 100x100 max_work=12051 1*sline:10,50,20,50,1024,bevel,square,2560
+stroke-square-cap-reach-over-limit over_work 100x100 max_work=12050 1*sline:10,50,20,50,1024,bevel,square,2560
+stroke-round-reach-at-limit ok 100x100 max_work=11226 1*sline:10,50,20,50,1024,round,butt,2560
+stroke-round-reach-over-limit over_work 100x100 max_work=11225 1*sline:10,50,20,50,1024,round,butt,2560

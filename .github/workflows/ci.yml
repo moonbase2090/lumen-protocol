@@ -1,0 +1,176 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ZOLA_VERSION: "0.23.6"
+  PAGEFIND_VERSION: "1.5.2"
+
+jobs:
+  site-build:
+    name: site-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Install Zola
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar -xz -C /usr/local/bin zola
+          zola --version
+      - name: Build site (as Cloudflare Pages does)
+        working-directory: site
+        run: |
+          set -euo pipefail
+          rm -rf content/spec/v0 && mkdir -p content/spec && cp -R ../spec/v0 content/spec/v0
+          zola build
+      - name: Pagefind index
+        working-directory: site
+        run: |
+          set -euo pipefail
+          npx -y "pagefind@${PAGEFIND_VERSION}" --site public 2>&1 | tee pagefind.log
+          if grep -qiE '^\s*(error|warning)' pagefind.log; then echo "pagefind reported problems"; exit 1; fi
+          test -f public/pagefind/pagefind.js
+          test -f public/pagefind/pagefind-ui.js
+      - name: Check base.html CSS/JS assets keep cachebust=true
+        run: |
+          set -euo pipefail
+          bad=$(grep -noE "get_url\(path='assets/[^']+\.(css|js)'[^)]*\)" site/templates/base.html | grep -v "cachebust=true" || true)
+          if [ -n "$bad" ]; then echo "$bad"; echo "CSS/JS asset links in base.html must use cachebust=true"; exit 1; fi
+      - name: Release check tests
+        run: scripts/test-check-public-text.sh
+      - name: Release gate tests
+        run: scripts/test-release-check.sh
+      - name: Release set check tests
+        run: scripts/test-verify-release-set.sh
+      - name: Bright packaging tests
+        run: scripts/test-bright-packaging.sh
+      - name: Notarize and release notes tests
+        run: scripts/test-notarize-macos.sh
+      - name: Release workflow structure tests
+        run: scripts/test-release-publish.sh
+      - name: Stable release notes and attach file tests
+        run: scripts/test-release-assets.sh
+      - name: Test capture check tests
+        run: scripts/test-capture-tests.sh
+      - name: Comparison launcher tests
+        run: scripts/test-run-comparison.sh
+      - name: Decoder ledger argv test
+        run: scripts/test-decoder-fuzz-ledger-argv.sh
+      - name: Decoder VM start-up script test
+        run: scripts/test-decoder-fuzz-vm.sh
+      - name: Default-ignorable table generator tests
+        run: scripts/test-gen-default-ignorable.sh
+      - name: In-repo link check tests
+        run: scripts/test-check-repo-links.sh
+      - name: Install a stock Lua 5.4 for the scripting harness tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends lua5.4
+      - name: Scripting spike harness tests
+        run: scripts/scripting/test-harness.py
+      - name: PII / secret scan (repo text and built site)
+        env:
+          PUBLIC_TEXT_DENYLIST: ${{ secrets.PUBLIC_TEXT_DENYLIST }}
+        run: scripts/check-public-text.sh site/public
+      - name: Internal link check (offline)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --offline --no-progress
+            --root-dir ${{ github.workspace }}/site/public
+            --remap 'https://lumenprotocol\.org(/.*)? file://${{ github.workspace }}/site/public$1'
+            'site/public/**/*.html'
+          fail: true
+
+  # Picks where the macOS jobs run. Our own Mac, in a fresh single-use VM,
+  # only when all of these hold: the repository variable MAC_CI_RUNNER is
+  # "tart", the Mac poller wrote MAC_CI_HEARTBEAT in the last 6 minutes, and
+  # the change comes from a branch of this repository. Otherwise the
+  # GitHub-hosted macOS runner. So a Mac that is off, asleep or whose poller
+  # stopped falls back by itself, and the poller sets MAC_CI_RUNNER to
+  # "hosted" while it moves jobs that waited too long behind a busy Mac.
+  route-macos:
+    runs-on: ubuntu-latest
+    outputs:
+      target: ${{ steps.pick.outputs.target }}
+    steps:
+      - id: pick
+        env:
+          MODE: ${{ vars.MAC_CI_RUNNER }}
+          HEARTBEAT: ${{ vars.MAC_CI_HEARTBEAT }}
+          SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          target=hosted
+          now=$(date +%s)
+          if [ "$MODE" = "tart" ] && [ "$SAME_REPO" = "true" ]; then
+            case "$HEARTBEAT" in
+              ''|*[!0-9]*) echo "no heartbeat from the Mac" ;;
+              *)
+                age=$((now - HEARTBEAT))
+                echo "Mac heartbeat is ${age}s old"
+                if [ "$age" -le 360 ]; then target=mac; fi
+                ;;
+            esac
+          fi
+          echo "macOS jobs run on: $target"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+
+  macos-signing-tests:
+    name: macos-signing-tests
+    needs: route-macos
+    # A failed routing job must not skip the tests; an empty output means hosted.
+    if: ${{ !cancelled() }}
+    runs-on: ${{ needs.route-macos.outputs.target == 'mac' && fromJSON('["self-hosted","moonbase-mac-tart"]') || 'macos-latest' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      # The packaging tests build with cargo; a fresh Mac VM has no Rust.
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Release signing script tests
+        run: scripts/test-macos-signing.sh
+      - name: Notarize, disk image and release notes tests
+        run: scripts/test-notarize-macos.sh
+      # On macOS the packaging tests also sign the bundle and check it with
+      # codesign --verify --deep --strict.
+      - name: Bright packaging tests
+        run: scripts/test-bright-packaging.sh
+
+  link-check-external:
+    name: link-check-external
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Restore lychee cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.sha }}
+          restore-keys: lychee-
+      - name: External link check (non-blocking)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --cache --max-cache-age 1d --no-progress
+            --scheme https --scheme http
+            --exclude '^https?://(www\.)?lumenprotocol\.org'
+            'README.md' 'spec/**/*.md' 'site/content/**/*.md'
+          fail: false

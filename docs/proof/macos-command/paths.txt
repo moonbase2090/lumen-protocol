@@ -1,0 +1,14 @@
+New login shell after paths.d
+/Applications/Bright.app/Contents/MacOS/bright
+settings: no file; the defaults apply
+Already-open login shell, before install
+command not found: bright
+settings: no file; the defaults apply
+Same shell after paths.d
+command not found: bright
+Same shell after command link
+/usr/local/bin/bright
+settings: no file; the defaults apply
+New login shell after command link
+/usr/local/bin/bright
+settings: no file; the defaults apply

@@ -1,0 +1,336 @@
+{
+ "limits": {
+  "cpu_s": 1,
+  "wall_s": 3.0,
+  "mem_bytes": 67108864,
+  "script_cap": 1048576,
+  "input_cap": 1048576,
+  "output_cap": 1048576,
+  "stderr_keep": 4096,
+  "nofile": 16,
+  "rss_factor": 1.5
+ },
+ "runs_per_case": 5,
+ "cases": [
+  {
+   "id": "pcall-spin-bypass",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0313,
+   "cpu_s": 0.031,
+   "peak_rss": 12189696,
+   "failures": []
+  },
+  {
+   "id": "pcall-spin-forever",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0249,
+   "cpu_s": 0.0246,
+   "peak_rss": 12189696,
+   "failures": []
+  },
+  {
+   "id": "pcall-error-loop",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.1017,
+   "cpu_s": 0.1014,
+   "peak_rss": 12189696,
+   "failures": []
+  },
+  {
+   "id": "xpcall-handler-spin",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.026,
+   "cpu_s": 0.0257,
+   "peak_rss": 12193792,
+   "failures": []
+  },
+  {
+   "id": "coroutine-pcall-spin",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0236,
+   "cpu_s": 0.0234,
+   "peak_rss": 12193792,
+   "failures": []
+  },
+  {
+   "id": "coroutine-spin",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0233,
+   "cpu_s": 0.0231,
+   "peak_rss": 12197888,
+   "failures": []
+  },
+  {
+   "id": "tight-loop-no-calls",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0261,
+   "cpu_s": 0.026,
+   "peak_rss": 12201984,
+   "failures": []
+  },
+  {
+   "id": "gc-spin-at-close",
+   "category": "finalizer",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0012,
+   "peak_rss": 12210176,
+   "failures": []
+  },
+  {
+   "id": "gc-spin-in-run",
+   "category": "finalizer",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0684,
+   "cpu_s": 0.0681,
+   "peak_rss": 12210176,
+   "failures": []
+  },
+  {
+   "id": "gc-alloc-in-finalizer",
+   "category": "finalizer",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0016,
+   "cpu_s": 0.0014,
+   "peak_rss": 12210176,
+   "failures": []
+  },
+  {
+   "id": "gc-error-in-finalizer",
+   "category": "finalizer",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0026,
+   "cpu_s": 0.0022,
+   "peak_rss": 12210176,
+   "failures": []
+  },
+  {
+   "id": "c-call-pattern-backtrack",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0285,
+   "cpu_s": 0.0282,
+   "peak_rss": 12210176,
+   "failures": []
+  },
+  {
+   "id": "c-call-pattern-gsub",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0277,
+   "cpu_s": 0.0275,
+   "peak_rss": 12210176,
+   "failures": []
+  },
+  {
+   "id": "c-call-gsub-callback-spin",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.024,
+   "cpu_s": 0.0238,
+   "peak_rss": 12214272,
+   "failures": []
+  },
+  {
+   "id": "c-call-sort-comparator-spin",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0248,
+   "cpu_s": 0.0245,
+   "peak_rss": 12214272,
+   "failures": []
+  },
+  {
+   "id": "metamethod-index-spin",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0259,
+   "cpu_s": 0.0257,
+   "peak_rss": 12218368,
+   "failures": []
+  },
+  {
+   "id": "metamethod-tostring-spin",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0248,
+   "cpu_s": 0.0246,
+   "peak_rss": 12218368,
+   "failures": []
+  },
+  {
+   "id": "memory-string-rep",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0012,
+   "peak_rss": 12226560,
+   "failures": []
+  },
+  {
+   "id": "memory-concat-doubling",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0127,
+   "cpu_s": 0.0125,
+   "peak_rss": 38293504,
+   "failures": []
+  },
+  {
+   "id": "memory-error-swallowed",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0366,
+   "cpu_s": 0.0364,
+   "peak_rss": 30601216,
+   "failures": []
+  },
+  {
+   "id": "recursion-pcall-swallowed",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12226560,
+   "failures": []
+  }
+ ],
+ "summary": {
+  "budget": {
+   "cases": 8,
+   "failed": 0,
+   "runtime": 8,
+   "host": 0
+  },
+  "finalizer": {
+   "cases": 4,
+   "failed": 0,
+   "runtime": 4,
+   "host": 0
+  },
+  "c-call": {
+   "cases": 6,
+   "failed": 0,
+   "runtime": 6,
+   "host": 0
+  },
+  "memory": {
+   "cases": 3,
+   "failed": 0,
+   "runtime": 3,
+   "host": 0
+  }
+ }
+}

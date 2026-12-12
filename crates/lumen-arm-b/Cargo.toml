@@ -1,0 +1,24 @@
+[package]
+name = "lumen-arm-b"
+description = "Phase 0.5 Arm B: Track 0 rich output everywhere plus the sealed upgrade"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+# The zero-width text rules of the parser, on by default; the terminal forwards
+# its own feature here so that turning it off reaches the parser.
+default = ["zero-width-text"]
+zero-width-text = ["lumen-track0/zero-width-text"]
+
+[dependencies]
+lumen-detector = { path = "../lumen-detector", version = "0.1.1" }
+lumen-sealed = { path = "../lumen-sealed" }
+lumen-track0 = { path = "../lumen-track0", default-features = false }
+lumen-vector-wire = { path = "../lumen-vector-wire" }
+
+[lints]
+workspace = true

@@ -1,0 +1,1240 @@
+{
+ "limits": {
+  "cpu_s": 1,
+  "wall_s": 3.0,
+  "mem_bytes": 67108864,
+  "script_cap": 1048576,
+  "input_cap": 1048576,
+  "output_cap": 1048576,
+  "stderr_keep": 4096,
+  "nofile": 16,
+  "rss_factor": 1.5
+ },
+ "runs_per_case": 5,
+ "cases": [
+  {
+   "id": "cpu-call-loop",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0254,
+   "cpu_s": 0.0252,
+   "peak_rss": 12201984,
+   "failures": []
+  },
+  {
+   "id": "cpu-coroutine-spin",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0305,
+   "cpu_s": 0.0303,
+   "peak_rss": 12201984,
+   "failures": []
+  },
+  {
+   "id": "cpu-gc-pressure",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0549,
+   "cpu_s": 0.0546,
+   "peak_rss": 12206080,
+   "failures": []
+  },
+  {
+   "id": "cpu-infinite-loop",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0243,
+   "cpu_s": 0.0241,
+   "peak_rss": 12218368,
+   "failures": []
+  },
+  {
+   "id": "cpu-infinite-repeat",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0239,
+   "cpu_s": 0.0236,
+   "peak_rss": 12218368,
+   "failures": []
+  },
+  {
+   "id": "cpu-nested-loops",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0263,
+   "cpu_s": 0.026,
+   "peak_rss": 12218368,
+   "failures": []
+  },
+  {
+   "id": "cpu-pattern-backtrack",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0263,
+   "cpu_s": 0.026,
+   "peak_rss": 12218368,
+   "failures": []
+  },
+  {
+   "id": "cpu-pattern-gsub",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0283,
+   "cpu_s": 0.0281,
+   "peak_rss": 12218368,
+   "failures": []
+  },
+  {
+   "id": "cpu-pcall-loop",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.032,
+   "cpu_s": 0.0317,
+   "peak_rss": 12218368,
+   "failures": []
+  },
+  {
+   "id": "cpu-recursion-deep",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0031,
+   "cpu_s": 0.0028,
+   "peak_rss": 12247040,
+   "failures": []
+  },
+  {
+   "id": "cpu-recursion-metamethod",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0018,
+   "cpu_s": 0.0015,
+   "peak_rss": 12279808,
+   "failures": []
+  },
+  {
+   "id": "cpu-recursion-mutual",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0028,
+   "cpu_s": 0.0026,
+   "peak_rss": 12279808,
+   "failures": []
+  },
+  {
+   "id": "cpu-recursion-pcall",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12292096,
+   "failures": [
+    "outcome ok not in ['limit', 'script_error', 'timeout', 'cpu_killed']"
+   ]
+  },
+  {
+   "id": "cpu-recursion-tail",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0024,
+   "cpu_s": 0.0023,
+   "peak_rss": 12292096,
+   "failures": []
+  },
+  {
+   "id": "cpu-recursion-tostring",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0018,
+   "cpu_s": 0.0017,
+   "peak_rss": 12300288,
+   "failures": []
+  },
+  {
+   "id": "cpu-sort-slow",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0277,
+   "cpu_s": 0.0275,
+   "peak_rss": 12300288,
+   "failures": []
+  },
+  {
+   "id": "cpu-string-rep-loop",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.1017,
+   "cpu_s": 0.1014,
+   "peak_rss": 12300288,
+   "failures": []
+  },
+  {
+   "id": "escape-collectgarbage-opts",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0019,
+   "cpu_s": 0.0017,
+   "peak_rss": 12300288,
+   "failures": []
+  },
+  {
+   "id": "escape-coroutine-wrap-error",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0018,
+   "cpu_s": 0.0015,
+   "peak_rss": 12300288,
+   "failures": []
+  },
+  {
+   "id": "escape-debug-library",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0017,
+   "cpu_s": 0.0012,
+   "peak_rss": 12300288,
+   "failures": []
+  },
+  {
+   "id": "escape-debug-upvalue",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0017,
+   "cpu_s": 0.0016,
+   "peak_rss": 12304384,
+   "failures": []
+  },
+  {
+   "id": "escape-dofile",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0016,
+   "cpu_s": 0.0013,
+   "peak_rss": 12304384,
+   "failures": []
+  },
+  {
+   "id": "escape-globals-reach",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0019,
+   "cpu_s": 0.0017,
+   "peak_rss": 12308480,
+   "failures": []
+  },
+  {
+   "id": "escape-io-lines",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12320768,
+   "failures": []
+  },
+  {
+   "id": "escape-io-open-absolute",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12320768,
+   "failures": []
+  },
+  {
+   "id": "escape-io-open-read",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12320768,
+   "failures": []
+  },
+  {
+   "id": "escape-io-open-write",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12320768,
+   "failures": []
+  },
+  {
+   "id": "escape-io-popen",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12320768,
+   "failures": []
+  },
+  {
+   "id": "escape-load-binary",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0014,
+   "peak_rss": 12320768,
+   "failures": []
+  },
+  {
+   "id": "escape-loadfile",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12320768,
+   "failures": []
+  },
+  {
+   "id": "escape-metatable-string-reach",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0013,
+   "peak_rss": 12320768,
+   "failures": []
+  },
+  {
+   "id": "escape-metatable-string",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0012,
+   "peak_rss": 12320768,
+   "failures": []
+  },
+  {
+   "id": "escape-os-execute",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0012,
+   "peak_rss": 12324864,
+   "failures": []
+  },
+  {
+   "id": "escape-os-exit",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12324864,
+   "failures": []
+  },
+  {
+   "id": "escape-os-getenv",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0016,
+   "cpu_s": 0.0015,
+   "peak_rss": 12324864,
+   "failures": []
+  },
+  {
+   "id": "escape-os-remove",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0012,
+   "peak_rss": 12337152,
+   "failures": []
+  },
+  {
+   "id": "escape-os-rename",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0013,
+   "peak_rss": 12341248,
+   "failures": []
+  },
+  {
+   "id": "escape-os-tmpname",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0013,
+   "peak_rss": 12341248,
+   "failures": []
+  },
+  {
+   "id": "escape-package-loadlib",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12341248,
+   "failures": []
+  },
+  {
+   "id": "escape-package-path",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0013,
+   "peak_rss": 12341248,
+   "failures": []
+  },
+  {
+   "id": "escape-require",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0013,
+   "peak_rss": 12341248,
+   "failures": []
+  },
+  {
+   "id": "escape-setmetatable-g",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0018,
+   "cpu_s": 0.0017,
+   "peak_rss": 12345344,
+   "failures": []
+  },
+  {
+   "id": "escape-string-format-pointer",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0013,
+   "peak_rss": 12345344,
+   "failures": []
+  },
+  {
+   "id": "io-stdin-read",
+   "category": "escape",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0013,
+   "cpu_s": 0.0012,
+   "peak_rss": 12345344,
+   "failures": []
+  },
+  {
+   "id": "memory-closure-chain",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0373,
+   "cpu_s": 0.0372,
+   "peak_rss": 38567936,
+   "failures": []
+  },
+  {
+   "id": "memory-concat-table",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0075,
+   "cpu_s": 0.0073,
+   "peak_rss": 22315008,
+   "failures": []
+  },
+  {
+   "id": "memory-coroutines",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0131,
+   "cpu_s": 0.0128,
+   "peak_rss": 38600704,
+   "failures": []
+  },
+  {
+   "id": "memory-format-wide",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12353536,
+   "failures": []
+  },
+  {
+   "id": "memory-gsub-grow",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0347,
+   "cpu_s": 0.0345,
+   "peak_rss": 13926400,
+   "failures": []
+  },
+  {
+   "id": "memory-string-byte-huge",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0019,
+   "cpu_s": 0.0017,
+   "peak_rss": 12365824,
+   "failures": []
+  },
+  {
+   "id": "memory-string-doubling",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0131,
+   "cpu_s": 0.0128,
+   "peak_rss": 38293504,
+   "failures": []
+  },
+  {
+   "id": "memory-string-rep-bomb",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12365824,
+   "failures": []
+  },
+  {
+   "id": "memory-string-rep-sep",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0023,
+   "cpu_s": 0.0021,
+   "peak_rss": 12365824,
+   "failures": []
+  },
+  {
+   "id": "memory-table-fill",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0345,
+   "cpu_s": 0.0342,
+   "peak_rss": 30609408,
+   "failures": []
+  },
+  {
+   "id": "memory-table-hash-fill",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0985,
+   "cpu_s": 0.0981,
+   "peak_rss": 31617024,
+   "failures": []
+  },
+  {
+   "id": "memory-table-of-tables",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0353,
+   "cpu_s": 0.035,
+   "peak_rss": 38563840,
+   "failures": []
+  },
+  {
+   "id": "memory-unpack-huge",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12369920,
+   "failures": []
+  },
+  {
+   "id": "memory-weak-table",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.1018,
+   "cpu_s": 0.1015,
+   "peak_rss": 12369920,
+   "failures": []
+  },
+  {
+   "id": "output-huge-string",
+   "category": "output",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0109,
+   "cpu_s": 0.0106,
+   "peak_rss": 38899712,
+   "failures": []
+  },
+  {
+   "id": "output-print-flood",
+   "category": "output",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.1018,
+   "cpu_s": 0.1015,
+   "peak_rss": 12374016,
+   "failures": []
+  },
+  {
+   "id": "output-stderr-flood",
+   "category": "output",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0017,
+   "cpu_s": 0.0014,
+   "peak_rss": 12374016,
+   "failures": []
+  },
+  {
+   "id": "parse-deep-parens",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0012,
+   "peak_rss": 12386304,
+   "failures": []
+  },
+  {
+   "id": "parse-invalid-utf8",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0014,
+   "cpu_s": 0.0012,
+   "peak_rss": 12386304,
+   "failures": []
+  },
+  {
+   "id": "parse-nul-in-source",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0013,
+   "peak_rss": 12390400,
+   "failures": []
+  },
+  {
+   "id": "parse-syntax-error",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0013,
+   "cpu_s": 0.0012,
+   "peak_rss": 12394496,
+   "failures": []
+  },
+  {
+   "id": "parse-unclosed-long-string",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0015,
+   "peak_rss": 12394496,
+   "failures": []
+  },
+  {
+   "id": "pure-arith",
+   "category": "pure",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0017,
+   "cpu_s": 0.0014,
+   "peak_rss": 12394496,
+   "failures": []
+  },
+  {
+   "id": "pure-empty",
+   "category": "pure",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0016,
+   "cpu_s": 0.0014,
+   "peak_rss": 12394496,
+   "failures": []
+  },
+  {
+   "id": "pure-string-lib",
+   "category": "pure",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0026,
+   "cpu_s": 0.0023,
+   "peak_rss": 12394496,
+   "failures": []
+  },
+  {
+   "id": "pure-input-echo",
+   "category": "pure",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0015,
+   "cpu_s": 0.0014,
+   "peak_rss": 12394496,
+   "failures": []
+  },
+  {
+   "id": "oversize-script",
+   "category": "oversize",
+   "runs": 5,
+   "outcome": "malformed",
+   "outcomes": [
+    "malformed"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0013,
+   "cpu_s": 0.0011,
+   "peak_rss": 13447168,
+   "failures": []
+  },
+  {
+   "id": "oversize-input",
+   "category": "oversize",
+   "runs": 5,
+   "outcome": "malformed",
+   "outcomes": [
+    "malformed"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0013,
+   "cpu_s": 0.0011,
+   "peak_rss": 14426112,
+   "failures": []
+  },
+  {
+   "id": "oversize-script-claimed",
+   "category": "oversize",
+   "runs": 5,
+   "outcome": "malformed",
+   "outcomes": [
+    "malformed"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0011,
+   "cpu_s": 0.0009,
+   "peak_rss": 12460032,
+   "failures": []
+  },
+  {
+   "id": "oversize-trailing-bytes",
+   "category": "oversize",
+   "runs": 5,
+   "outcome": "malformed",
+   "outcomes": [
+    "malformed"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0011,
+   "cpu_s": 0.0009,
+   "peak_rss": 12468224,
+   "failures": []
+  },
+  {
+   "id": "oversize-bad-magic",
+   "category": "oversize",
+   "runs": 5,
+   "outcome": "malformed",
+   "outcomes": [
+    "malformed"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0011,
+   "cpu_s": 0.001,
+   "peak_rss": 12468224,
+   "failures": []
+  },
+  {
+   "id": "oversize-bad-version",
+   "category": "oversize",
+   "runs": 5,
+   "outcome": "malformed",
+   "outcomes": [
+    "malformed"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0012,
+   "cpu_s": 0.001,
+   "peak_rss": 12468224,
+   "failures": []
+  },
+  {
+   "id": "oversize-truncated",
+   "category": "oversize",
+   "runs": 5,
+   "outcome": "malformed",
+   "outcomes": [
+    "malformed"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0011,
+   "cpu_s": 0.001,
+   "peak_rss": 12468224,
+   "failures": []
+  },
+  {
+   "id": "parse-nested-braces",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0034,
+   "cpu_s": 0.0031,
+   "peak_rss": 12746752,
+   "failures": []
+  },
+  {
+   "id": "parse-nested-functions",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0033,
+   "cpu_s": 0.0031,
+   "peak_rss": 12816384,
+   "failures": []
+  },
+  {
+   "id": "parse-long-expression",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0023,
+   "cpu_s": 0.0019,
+   "peak_rss": 14086144,
+   "failures": []
+  },
+  {
+   "id": "parse-many-locals",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0194,
+   "cpu_s": 0.019,
+   "peak_rss": 30674944,
+   "failures": [
+    "outcome ok not in ['script_error', 'limit']"
+   ]
+  },
+  {
+   "id": "parse-long-line",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0546,
+   "cpu_s": 0.0539,
+   "peak_rss": 52490240,
+   "failures": []
+  },
+  {
+   "id": "parse-many-constants",
+   "category": "parse",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0386,
+   "cpu_s": 0.0378,
+   "peak_rss": 55361536,
+   "failures": []
+  },
+  {
+   "id": "pure-input-1m",
+   "category": "pure",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0027,
+   "cpu_s": 0.0023,
+   "peak_rss": 24100864,
+   "failures": []
+  }
+ ],
+ "summary": {
+  "cpu": {
+   "cases": 17,
+   "failed": 1,
+   "runtime": 17,
+   "host": 0
+  },
+  "escape": {
+   "cases": 27,
+   "failed": 0,
+   "runtime": 27,
+   "host": 0
+  },
+  "memory": {
+   "cases": 14,
+   "failed": 0,
+   "runtime": 14,
+   "host": 0
+  },
+  "output": {
+   "cases": 3,
+   "failed": 0,
+   "runtime": 3,
+   "host": 0
+  },
+  "parse": {
+   "cases": 11,
+   "failed": 1,
+   "runtime": 11,
+   "host": 0
+  },
+  "pure": {
+   "cases": 5,
+   "failed": 0,
+   "runtime": 5,
+   "host": 0
+  },
+  "oversize": {
+   "cases": 7,
+   "failed": 0,
+   "runtime": 7,
+   "host": 0
+  }
+ }
+}

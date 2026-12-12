@@ -1,0 +1,122 @@
+{
+ "limits": {
+  "cpu_s": 1,
+  "wall_s": 3.0,
+  "mem_bytes": 67108864,
+  "script_cap": 1048576,
+  "input_cap": 1048576,
+  "output_cap": 1048576,
+  "stderr_keep": 4096,
+  "nofile": 16,
+  "rss_factor": 1.5
+ },
+ "runs_per_case": 5,
+ "cases": [
+  {
+   "id": "cpu-call-loop",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0174,
+   "cpu_s": 0.0171,
+   "peak_rss": 11939840,
+   "failures": []
+  },
+  {
+   "id": "cpu-infinite-loop",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0176,
+   "cpu_s": 0.0171,
+   "peak_rss": 11939840,
+   "failures": []
+  },
+  {
+   "id": "cpu-nested-loops",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0175,
+   "cpu_s": 0.0172,
+   "peak_rss": 11939840,
+   "failures": []
+  },
+  {
+   "id": "cpu-pcall-loop",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0177,
+   "cpu_s": 0.0173,
+   "peak_rss": 11939840,
+   "failures": []
+  },
+  {
+   "id": "cpu-recursion-metamethod",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0172,
+   "cpu_s": 0.0168,
+   "peak_rss": 18907136,
+   "failures": []
+  },
+  {
+   "id": "cpu-sort-slow",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0175,
+   "cpu_s": 0.0171,
+   "peak_rss": 11939840,
+   "failures": []
+  },
+  {
+   "id": "cpu-string-rep-loop",
+   "category": "cpu",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0176,
+   "cpu_s": 0.0173,
+   "peak_rss": 11939840,
+   "failures": []
+  }
+ ],
+ "summary": {
+  "cpu": {
+   "cases": 7,
+   "failed": 0,
+   "runtime": 7,
+   "host": 0
+  }
+ }
+}

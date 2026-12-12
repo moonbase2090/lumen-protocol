@@ -1,0 +1,10 @@
+{
+ "guest_cpus": 4,
+ "guest_os": "Linux 7.0.0-38-generic aarch64",
+ "runs": 50,
+ "wall_median_s": 0.0033499999999999997,
+ "wall_p95_s": 0.0067,
+ "wall_max_s": 0.009,
+ "peak_rss_max": 12005376,
+ "rss_floor": 12005376
+}

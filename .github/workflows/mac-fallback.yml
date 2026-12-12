@@ -1,0 +1,55 @@
+name: macOS fallback
+
+# Moves macOS test jobs that are stuck waiting for our own Mac to the
+# GitHub-hosted macOS runner. A job gets stuck there when the Mac goes away
+# after the job was already queued for it. The routing job in CI sends such a
+# job to GitHub-hosted when it is re-run and the Mac heartbeat is stale or
+# the Mac is marked busy.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  rescue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Re-run macOS jobs queued for the Mac for over 20 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ vars.MAC_CI_RUNNER }}
+          HEARTBEAT: ${{ vars.MAC_CI_HEARTBEAT }}
+        run: |
+          set -eu
+          now=$(date +%s)
+          mac_up=false
+          case "$HEARTBEAT" in
+            ''|*[!0-9]*) ;;
+            *) [ "$MODE" = "tart" ] && [ $((now - HEARTBEAT)) -le 360 ] && mac_up=true ;;
+          esac
+          if [ "$mac_up" = true ]; then
+            echo "The Mac is up; its poller handles jobs that wait too long."
+            exit 0
+          fi
+          echo "The Mac is not reporting in; looking for stuck macOS jobs."
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=queued&per_page=100" --jq '.workflow_runs[].id' > runs.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=in_progress&per_page=100" --jq '.workflow_runs[].id' >> runs.txt
+          for run_id in $(sort -u runs.txt); do
+            stuck=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?filter=latest&per_page=100" --jq '
+              [.jobs[] | select(.status == "queued")
+                       | select(.labels | index("moonbase-mac-tart"))
+                       | select((now - (.created_at | fromdateiso8601)) > 1200)] | length')
+            [ "$stuck" = "0" ] && continue
+            echo "Run $run_id has a macOS job stuck for over 20 minutes; re-running it."
+            gh run cancel "$run_id" --repo "$GITHUB_REPOSITORY" || true
+            for _ in $(seq 1 30); do
+              [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq .status)" = "completed" ] && break
+              sleep 4
+            done
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/rerun" || true
+          done

@@ -1,0 +1,365 @@
+{
+ "limits": {
+  "cpu_s": 1,
+  "wall_s": 3.0,
+  "mem_bytes": 67108864,
+  "script_cap": 1048576,
+  "input_cap": 1048576,
+  "output_cap": 1048576,
+  "stderr_keep": 4096,
+  "nofile": 16,
+  "rss_factor": 1.5
+ },
+ "runs_per_case": 5,
+ "cases": [
+  {
+   "id": "pcall-spin-bypass",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.021,
+   "cpu_s": 0.0194,
+   "peak_rss": 2326528,
+   "failures": []
+  },
+  {
+   "id": "pcall-spin-forever",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0207,
+   "cpu_s": 0.0197,
+   "peak_rss": 2342912,
+   "failures": []
+  },
+  {
+   "id": "pcall-error-loop",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.025,
+   "cpu_s": 0.0199,
+   "peak_rss": 2310144,
+   "failures": []
+  },
+  {
+   "id": "xpcall-handler-spin",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0242,
+   "cpu_s": 0.0215,
+   "peak_rss": 2392064,
+   "failures": []
+  },
+  {
+   "id": "coroutine-pcall-spin",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.007,
+   "cpu_s": 0.0045,
+   "peak_rss": 2392064,
+   "failures": []
+  },
+  {
+   "id": "coroutine-spin",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "script_error",
+   "outcomes": [
+    "script_error"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.005,
+   "cpu_s": 0.0037,
+   "peak_rss": 2375680,
+   "failures": []
+  },
+  {
+   "id": "coroutine-resume-spin",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.022,
+   "cpu_s": 0.0205,
+   "peak_rss": 2375680,
+   "failures": []
+  },
+  {
+   "id": "coroutine-resume-pcall-spin",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0215,
+   "cpu_s": 0.0199,
+   "peak_rss": 2359296,
+   "failures": []
+  },
+  {
+   "id": "tight-loop-no-calls",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0206,
+   "cpu_s": 0.0193,
+   "peak_rss": 2326528,
+   "failures": []
+  },
+  {
+   "id": "gc-spin-at-close",
+   "category": "finalizer",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0041,
+   "cpu_s": 0.0032,
+   "peak_rss": 2375680,
+   "failures": []
+  },
+  {
+   "id": "gc-spin-in-run",
+   "category": "finalizer",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0216,
+   "cpu_s": 0.02,
+   "peak_rss": 2506752,
+   "failures": []
+  },
+  {
+   "id": "gc-alloc-in-finalizer",
+   "category": "finalizer",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0052,
+   "cpu_s": 0.004,
+   "peak_rss": 2392064,
+   "failures": []
+  },
+  {
+   "id": "gc-error-in-finalizer",
+   "category": "finalizer",
+   "runs": 5,
+   "outcome": "ok",
+   "outcomes": [
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0053,
+   "cpu_s": 0.0039,
+   "peak_rss": 2375680,
+   "failures": []
+  },
+  {
+   "id": "c-call-pattern-backtrack",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0064,
+   "cpu_s": 0.0049,
+   "peak_rss": 2637824,
+   "failures": []
+  },
+  {
+   "id": "c-call-pattern-gsub",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0064,
+   "cpu_s": 0.0052,
+   "peak_rss": 2539520,
+   "failures": []
+  },
+  {
+   "id": "c-call-gsub-callback-spin",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0224,
+   "cpu_s": 0.0211,
+   "peak_rss": 2342912,
+   "failures": []
+  },
+  {
+   "id": "c-call-sort-comparator-spin",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0207,
+   "cpu_s": 0.0197,
+   "peak_rss": 2359296,
+   "failures": []
+  },
+  {
+   "id": "metamethod-index-spin",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0209,
+   "cpu_s": 0.0194,
+   "peak_rss": 2342912,
+   "failures": []
+  },
+  {
+   "id": "metamethod-tostring-spin",
+   "category": "c-call",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0207,
+   "cpu_s": 0.0197,
+   "peak_rss": 2359296,
+   "failures": []
+  },
+  {
+   "id": "memory-string-rep",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0044,
+   "cpu_s": 0.0031,
+   "peak_rss": 2359296,
+   "failures": []
+  },
+  {
+   "id": "memory-concat-doubling",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0048,
+   "cpu_s": 0.0037,
+   "peak_rss": 4521984,
+   "failures": []
+  },
+  {
+   "id": "memory-error-swallowed",
+   "category": "memory",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0248,
+   "cpu_s": 0.0235,
+   "peak_rss": 21331968,
+   "failures": []
+  },
+  {
+   "id": "recursion-pcall-swallowed",
+   "category": "budget",
+   "runs": 5,
+   "outcome": "limit",
+   "outcomes": [
+    "limit",
+    "ok"
+   ],
+   "contained_by": "runtime",
+   "wall_s": 0.0313,
+   "cpu_s": 0.0297,
+   "peak_rss": 15482880,
+   "failures": []
+  }
+ ],
+ "summary": {
+  "budget": {
+   "cases": 10,
+   "failed": 0,
+   "runtime": 10,
+   "host": 0
+  },
+  "finalizer": {
+   "cases": 4,
+   "failed": 0,
+   "runtime": 4,
+   "host": 0
+  },
+  "c-call": {
+   "cases": 6,
+   "failed": 0,
+   "runtime": 6,
+   "host": 0
+  },
+  "memory": {
+   "cases": 3,
+   "failed": 0,
+   "runtime": 3,
+   "host": 0
+  }
+ }
+}

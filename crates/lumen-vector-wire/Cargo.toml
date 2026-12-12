@@ -1,0 +1,19 @@
+[package]
+name = "lumen-vector-wire"
+description = "The wire format of a Lumen vector drawing frame (Track 0 type 0x86): types, a strict decoder and an encoder, with no dependencies"
+version.workspace = true
+edition.workspace = true
+# Lower than the workspace's: producers (Lunatui) build on Rust 1.88.
+rust-version = "1.88"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["lumen", "terminal", "vector-graphics", "wire-format", "protocol"]
+categories = ["encoding", "parser-implementations"]
+# Published on its own: producers outside this workspace depend on it.
+publish = true
+# The golden-vector test reads a file outside this crate, so the package carries no tests.
+exclude = ["tests/"]
+
+[lints]
+workspace = true

@@ -1,0 +1,31 @@
+[package]
+name = "lumen-gates"
+description = "Phase 0.5 OS gate experiments (G1, G6, G7, G9, G10)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+lumen-holder = { path = "../lumen-holder" }
+lumen-seal = { path = "../lumen-seal" }
+
+# Not `workspace = true`: this crate has named FFI modules that need `unsafe`,
+# so the crate root denies unsafe code instead of forbidding it.
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+undocumented_unsafe_blocks = "deny"

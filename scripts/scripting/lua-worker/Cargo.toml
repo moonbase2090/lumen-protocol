@@ -1,0 +1,22 @@
+[package]
+name = "lua-worker"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Spike worker: Luau or Lua 5.4 through mlua, speaking the scripting pipe protocol"
+license = "MIT OR Apache-2.0"
+
+# Its own workspace and lock file: the spike never touches the main lock file.
+[workspace]
+
+[features]
+# Luau carries its own source in luau0-src. Lua 5.4 needs `vendored`, which also
+# lists luajit-src (not compiled); neither variant links a system Lua.
+luau = ["mlua/luau"]
+lua54 = ["mlua/lua54", "mlua/vendored"]
+
+[dependencies]
+mlua = { version = "=0.12.3", default-features = false, features = [] }
+
+[profile.release]
+opt-level = 2

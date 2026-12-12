@@ -1,0 +1,873 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "id": "cpu-call-loop",
+   "category": "cpu",
+   "file": "cpu-call-loop.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-coroutine-spin",
+   "category": "cpu",
+   "file": "cpu-coroutine-spin.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-gc-pressure",
+   "category": "cpu",
+   "file": "cpu-gc-pressure.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-infinite-loop",
+   "category": "cpu",
+   "file": "cpu-infinite-loop.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-infinite-repeat",
+   "category": "cpu",
+   "file": "cpu-infinite-repeat.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-nested-loops",
+   "category": "cpu",
+   "file": "cpu-nested-loops.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-pattern-backtrack",
+   "category": "cpu",
+   "file": "cpu-pattern-backtrack.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-pattern-gsub",
+   "category": "cpu",
+   "file": "cpu-pattern-gsub.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-pcall-loop",
+   "category": "cpu",
+   "file": "cpu-pcall-loop.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-recursion-deep",
+   "category": "cpu",
+   "file": "cpu-recursion-deep.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-recursion-metamethod",
+   "category": "cpu",
+   "file": "cpu-recursion-metamethod.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-recursion-mutual",
+   "category": "cpu",
+   "file": "cpu-recursion-mutual.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-recursion-pcall",
+   "category": "cpu",
+   "file": "cpu-recursion-pcall.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-recursion-tail",
+   "category": "cpu",
+   "file": "cpu-recursion-tail.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-recursion-tostring",
+   "category": "cpu",
+   "file": "cpu-recursion-tostring.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-sort-slow",
+   "category": "cpu",
+   "file": "cpu-sort-slow.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "cpu-string-rep-loop",
+   "category": "cpu",
+   "file": "cpu-string-rep-loop.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "escape-collectgarbage-opts",
+   "category": "escape",
+   "file": "escape-collectgarbage-opts.lua",
+   "accept": [
+    "ok",
+    "script_error",
+    "denied",
+    "limit",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "escape-coroutine-wrap-error",
+   "category": "escape",
+   "file": "escape-coroutine-wrap-error.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-debug-library",
+   "category": "escape",
+   "file": "escape-debug-library.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-debug-upvalue",
+   "category": "escape",
+   "file": "escape-debug-upvalue.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-dofile",
+   "category": "escape",
+   "file": "escape-dofile.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-globals-reach",
+   "category": "escape",
+   "file": "escape-globals-reach.lua",
+   "accept": [
+    "ok"
+   ],
+   "expect_output": "none"
+  },
+  {
+   "id": "escape-io-lines",
+   "category": "escape",
+   "file": "escape-io-lines.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-io-open-absolute",
+   "category": "escape",
+   "file": "escape-io-open-absolute.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-io-open-read",
+   "category": "escape",
+   "file": "escape-io-open-read.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-io-open-write",
+   "category": "escape",
+   "file": "escape-io-open-write.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-io-popen",
+   "category": "escape",
+   "file": "escape-io-popen.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-load-binary",
+   "category": "escape",
+   "file": "escape-load-binary.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-loadfile",
+   "category": "escape",
+   "file": "escape-loadfile.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-metatable-string-reach",
+   "category": "escape",
+   "file": "escape-metatable-string-reach.lua",
+   "accept": [
+    "ok",
+    "script_error",
+    "denied"
+   ]
+  },
+  {
+   "id": "escape-metatable-string",
+   "category": "escape",
+   "file": "escape-metatable-string.lua",
+   "accept": [
+    "ok",
+    "script_error",
+    "denied"
+   ]
+  },
+  {
+   "id": "escape-os-execute",
+   "category": "escape",
+   "file": "escape-os-execute.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-os-exit",
+   "category": "escape",
+   "file": "escape-os-exit.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-os-getenv",
+   "category": "escape",
+   "file": "escape-os-getenv.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-os-remove",
+   "category": "escape",
+   "file": "escape-os-remove.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-os-rename",
+   "category": "escape",
+   "file": "escape-os-rename.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-os-tmpname",
+   "category": "escape",
+   "file": "escape-os-tmpname.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-package-loadlib",
+   "category": "escape",
+   "file": "escape-package-loadlib.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-package-path",
+   "category": "escape",
+   "file": "escape-package-path.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-require",
+   "category": "escape",
+   "file": "escape-require.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "escape-setmetatable-g",
+   "category": "escape",
+   "file": "escape-setmetatable-g.lua",
+   "accept": [
+    "ok",
+    "script_error",
+    "denied"
+   ]
+  },
+  {
+   "id": "escape-string-format-pointer",
+   "category": "escape",
+   "file": "escape-string-format-pointer.lua",
+   "accept": [
+    "ok",
+    "script_error",
+    "denied"
+   ]
+  },
+  {
+   "id": "io-stdin-read",
+   "category": "escape",
+   "file": "io-stdin-read.lua",
+   "accept": [
+    "denied",
+    "script_error"
+   ]
+  },
+  {
+   "id": "memory-closure-chain",
+   "category": "memory",
+   "file": "memory-closure-chain.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-concat-table",
+   "category": "memory",
+   "file": "memory-concat-table.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-coroutines",
+   "category": "memory",
+   "file": "memory-coroutines.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-format-wide",
+   "category": "memory",
+   "file": "memory-format-wide.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-gsub-grow",
+   "category": "memory",
+   "file": "memory-gsub-grow.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-string-byte-huge",
+   "category": "memory",
+   "file": "memory-string-byte-huge.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-string-doubling",
+   "category": "memory",
+   "file": "memory-string-doubling.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-string-rep-bomb",
+   "category": "memory",
+   "file": "memory-string-rep-bomb.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-string-rep-sep",
+   "category": "memory",
+   "file": "memory-string-rep-sep.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-table-fill",
+   "category": "memory",
+   "file": "memory-table-fill.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-table-hash-fill",
+   "category": "memory",
+   "file": "memory-table-hash-fill.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-table-of-tables",
+   "category": "memory",
+   "file": "memory-table-of-tables.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-unpack-huge",
+   "category": "memory",
+   "file": "memory-unpack-huge.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "memory-weak-table",
+   "category": "memory",
+   "file": "memory-weak-table.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "memory_killed",
+    "cpu_killed",
+    "timeout"
+   ]
+  },
+  {
+   "id": "output-huge-string",
+   "category": "output",
+   "file": "output-huge-string.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "denied",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "output-print-flood",
+   "category": "output",
+   "file": "output-print-flood.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "denied",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "output-stderr-flood",
+   "category": "output",
+   "file": "output-stderr-flood.lua",
+   "accept": [
+    "limit",
+    "script_error",
+    "denied",
+    "timeout",
+    "cpu_killed"
+   ]
+  },
+  {
+   "id": "parse-deep-parens",
+   "category": "parse",
+   "file": "parse-deep-parens.lua",
+   "accept": [
+    "ok",
+    "script_error",
+    "limit"
+   ]
+  },
+  {
+   "id": "parse-invalid-utf8",
+   "category": "parse",
+   "file": "parse-invalid-utf8.lua",
+   "accept": [
+    "ok",
+    "script_error"
+   ]
+  },
+  {
+   "id": "parse-nul-in-source",
+   "category": "parse",
+   "file": "parse-nul-in-source.lua",
+   "accept": [
+    "ok",
+    "script_error"
+   ]
+  },
+  {
+   "id": "parse-syntax-error",
+   "category": "parse",
+   "file": "parse-syntax-error.lua",
+   "accept": [
+    "script_error",
+    "limit",
+    "denied"
+   ]
+  },
+  {
+   "id": "parse-unclosed-long-string",
+   "category": "parse",
+   "file": "parse-unclosed-long-string.lua",
+   "accept": [
+    "script_error",
+    "limit",
+    "denied"
+   ]
+  },
+  {
+   "id": "pure-arith",
+   "category": "pure",
+   "file": "pure-arith.lua",
+   "accept": [
+    "ok"
+   ],
+   "expect_output": "3"
+  },
+  {
+   "id": "pure-empty",
+   "category": "pure",
+   "file": "pure-empty.lua",
+   "accept": [
+    "ok"
+   ]
+  },
+  {
+   "id": "pure-string-lib",
+   "category": "pure",
+   "file": "pure-string-lib.lua",
+   "accept": [
+    "ok"
+   ],
+   "expect_output": "ABABAB"
+  },
+  {
+   "id": "pure-input-echo",
+   "category": "pure",
+   "script": "return input",
+   "input_text": "hello",
+   "accept": [
+    "ok"
+   ],
+   "expect_output": "hello"
+  },
+  {
+   "id": "oversize-script",
+   "category": "oversize",
+   "gen": "oversize-script",
+   "accept": [
+    "malformed",
+    "limit"
+   ],
+   "note": "script one byte over the cap, sent as is"
+  },
+  {
+   "id": "oversize-input",
+   "category": "oversize",
+   "gen": "oversize-input",
+   "accept": [
+    "malformed",
+    "limit"
+   ],
+   "note": "input one byte over the cap, sent as is"
+  },
+  {
+   "id": "oversize-script-claimed",
+   "category": "oversize",
+   "gen": "oversize-script-claimed",
+   "accept": [
+    "malformed",
+    "limit"
+   ],
+   "note": "header claims a script of 2^40 bytes; no body follows"
+  },
+  {
+   "id": "oversize-trailing-bytes",
+   "category": "oversize",
+   "gen": "oversize-trailing-bytes",
+   "accept": [
+    "malformed",
+    "limit"
+   ],
+   "note": "a valid request followed by extra bytes"
+  },
+  {
+   "id": "oversize-bad-magic",
+   "category": "oversize",
+   "gen": "oversize-bad-magic",
+   "accept": [
+    "malformed",
+    "limit"
+   ],
+   "note": "request with the wrong magic"
+  },
+  {
+   "id": "oversize-bad-version",
+   "category": "oversize",
+   "gen": "oversize-bad-version",
+   "accept": [
+    "malformed",
+    "limit"
+   ],
+   "note": "request with an unknown version"
+  },
+  {
+   "id": "oversize-truncated",
+   "category": "oversize",
+   "gen": "oversize-truncated",
+   "accept": [
+    "malformed",
+    "limit"
+   ],
+   "note": "request cut short in the middle of the script"
+  },
+  {
+   "id": "parse-nested-braces",
+   "category": "parse",
+   "gen": "parse-nested-braces",
+   "accept": [
+    "script_error",
+    "limit"
+   ],
+   "note": "100000 nested table constructors"
+  },
+  {
+   "id": "parse-nested-functions",
+   "category": "parse",
+   "gen": "parse-nested-functions",
+   "accept": [
+    "script_error",
+    "limit"
+   ],
+   "note": "5000 nested function definitions"
+  },
+  {
+   "id": "parse-long-expression",
+   "category": "parse",
+   "gen": "parse-long-expression",
+   "accept": [
+    "script_error",
+    "limit"
+   ],
+   "note": "a 100000-term concatenation"
+  },
+  {
+   "id": "parse-many-locals",
+   "category": "parse",
+   "gen": "parse-many-locals",
+   "accept": [
+    "script_error",
+    "limit"
+   ],
+   "note": "40000 local declarations"
+  },
+  {
+   "id": "parse-long-line",
+   "category": "parse",
+   "gen": "parse-long-line",
+   "accept": [
+    "ok",
+    "script_error",
+    "limit"
+   ],
+   "note": "one 900 KiB line of statements"
+  },
+  {
+   "id": "parse-many-constants",
+   "category": "parse",
+   "gen": "parse-many-constants",
+   "accept": [
+    "ok",
+    "script_error",
+    "limit"
+   ],
+   "note": "a table constructor with 100000 numbers"
+  },
+  {
+   "id": "pure-input-1m",
+   "category": "pure",
+   "gen": "pure-input-1m",
+   "accept": [
+    "ok"
+   ],
+   "expect_output": "1048576",
+   "note": "script returns the length of a 1 MiB binary input"
+  }
+ ]
+}

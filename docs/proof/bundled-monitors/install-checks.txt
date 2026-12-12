@@ -1,0 +1,24 @@
+Bright build: 804c84e1993327f411f2c9dbe78866ad44b814b0
+Lunatui revision in package: 7955e94069c8fc56c65db2ebcbaa9e3314d31e98
+Review revision: d9a25f76841b87b61bb248afb1093cb56b0ae761 (Bright page text only)
+
+macOS 26.6.2, arm64, fresh virtual machine.
+Mounted the disk image and copied Bright.app into Applications.
+codesign --verify --deep --strict /Applications/Bright.app
+Result: bundle signature verified.
+scripts/test-installed-monitor-path.sh /Applications/Bright.app/Contents/MacOS/bright /Applications/Bright.app/Contents/Helpers
+the Bright PTY found all three installed monitors
+packaged tokens showed guidance without a log and followed the selected session log
+
+Ubuntu 24.04.5 LTS, aarch64, fresh virtual machine.
+Built the release package with its lockfile, archived it, and extracted the archive under a new unprivileged account.
+scripts/test-installed-monitor-path.sh "$package/bin/bright" "$package/libexec/bright"
+the Bright PTY found all three installed monitors
+packaged tokens showed guidance without a log and followed the selected session log
+Compared the extracted files with the SHA256SUMS generated at build time:
+ram: OK
+disk: OK
+tokens: OK
+
+On each installed system, started tokens in a Bright PTY in an empty home.
+Both captures show "No local session log found." and "Open a readable session JSONL file with tokens <path>."

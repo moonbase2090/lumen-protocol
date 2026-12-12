@@ -1,0 +1,3 @@
+corpus px-1, scale 2
+rects 80x24 cells, 1362x904 px: margin=[0,0,34,904] [0,0,1362,37] chrome=[46,703,1292,74]
+rects 40x12 cells, 682x460 px: margin=[0,0,34,460] [0,0,682,37] chrome=[46,296,612,74]

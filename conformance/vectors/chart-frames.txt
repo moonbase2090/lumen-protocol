@@ -1,0 +1,119 @@
+# Chart frame vectors (type 0x85, spec/v0/drawing.md#draw.chart).
+#
+# One vector per line: name, expect, then fields that build the payload.
+#
+#   expect   the outcome, in the order a terminal finds it:
+#            frame_malformed   the Track 0 parser refuses the frame (a payload
+#                              of 0 or more than 70000 bytes): escaped text
+#            malformed, over_cap, text, bad_label
+#                              the chart parser refuses the payload: escaped text
+#            alt_ops           it parses, but is over the 8192 drawing
+#                              operations: the alt text is shown
+#            alt_budget        it parses, but the unsigned producer's share of
+#                              decoded image bytes cannot hold it: alt text
+#            ok                it is drawn
+#
+# Fields (defaults in brackets), written in the order of the payload:
+#
+#   cols=N rows=N        block size in cells [44, 3]
+#   range=LO,HI          sets flags bit 1 and writes the fixed y range [none]
+#   hgrid=N vgrid=N      gridline spacing and vertical gridline step [0, 0]
+#   stops=N              N stops of (pos 0, alpha 255) [0]
+#   series=COUNTxPOINTS  COUNT series of POINTS values, value i = i mod 100
+#                        [1x44]
+#   width=W              line width of every series [2]
+#   labels=COUNTxBYTES   COUNT labels of BYTES letters 'a', each on series 0,
+#                        point 0, with a marker [0x0]
+#   labelat=S,P          puts every label on series S, point P instead
+#   labelhex=HEX         every label's text is these bytes instead
+#   alt=BYTES            alt text of BYTES letters 'a' [0]
+#   althex=HEX           alt text of these bytes instead
+#   cut=N                drops the last N bytes of the payload
+#   trail=N              appends N zero bytes to the payload
+#   empty                the payload is no bytes at all
+#   cell=W,H             cell size in pixels for the budget [8,16]
+#
+# Cost: operations = points of every series + series + labels + horizontal
+# gridlines drawn + 1 if vgrid is not 0 (one in all, however many vertical
+# lines). Horizontal gridlines: with first the largest multiple of hgrid at or
+# below the range's low end, none if (high - first) / hgrid + 1 > 32, else the
+# multiples of hgrid inside the range. Values 0 to 99 with hgrid=3 would be 34
+# lines, so none; with hgrid=4 they are 25. Range 1..9 with hgrid=2 draws 2, 4,
+# 6, 8. Range 1..63 with hgrid=2 counts 32 from 0 and draws 31 (2 to 62);
+# range 1..64 counts 33 from 0 and draws none.
+# Bytes charged = cols * cell width * rows * cell height * 4 + operations * 64.
+# The unsigned share of the 256 MiB decoded-image budget is 25% of it
+# (trust.md#trust.must4-budgets): 67108864 bytes. 200x24 cells of 59x59 px
+# with one point costs 16708800 * 4 + 2 * 64 = 66835328 bytes; of 60x59 px,
+# 16992000 * 4 + 128 = 67968128.
+
+# The defaults, and the smallest chart.
+defaults ok
+one-point ok series=1x1
+
+# Block size.
+cols-at-limit ok cols=200
+cols-over-limit over_cap cols=201
+cols-zero over_cap cols=0
+rows-at-limit ok rows=24
+rows-over-limit over_cap rows=25
+rows-zero over_cap rows=0
+
+# Series, points and line width.
+series-at-limit ok series=8x10
+series-over-limit over_cap series=9x10
+points-at-limit ok series=1x2048
+points-over-limit over_cap series=1x2049
+width-at-limit ok width=4
+width-over-limit over_cap width=5
+width-zero over_cap width=0
+
+# Gradient stops.
+stops-at-limit ok stops=4
+stops-over-limit over_cap stops=5
+
+# Fixed y range.
+range-ok ok range=-10,10
+range-empty over_cap range=5,5
+range-inverted over_cap range=6,5
+
+# Labels.
+labels-at-limit ok labels=8x48
+labels-over-count over_cap labels=9x1
+label-over-bytes over_cap labels=1x49
+label-on-last-point ok labels=1x1 labelat=0,43
+label-past-last-point bad_label labels=1x1 labelat=0,44
+label-on-missing-series bad_label labels=1x1 labelat=1,0
+label-control-character text labels=1x1 labelhex=610a62
+label-not-utf8 text labels=1x1 labelhex=61ff
+
+# Alt text.
+alt-at-limit ok alt=512
+alt-over-limit over_cap alt=513
+alt-control-character text althex=07
+alt-not-utf8 text althex=c3
+
+# Framing of the payload.
+truncated malformed cut=1
+trailing-byte malformed trail=1
+values-longer-than-the-bytes-left malformed series=1x2048 cut=4
+empty-payload frame_malformed empty
+largest-chart-over-operations alt_ops series=8x2048 labels=8x48 alt=512 stops=4
+over-the-frame-limit frame_malformed series=8x2048 labels=8x48 alt=512 stops=4 trail=4000
+
+# Drawing operations: 8 series of 1023 points is 8184 + 8 = 8192.
+operations-at-limit ok series=8x1023
+operations-over-by-points alt_ops series=8x1024
+operations-over-by-a-label alt_ops series=8x1023 labels=1x1
+operations-over-by-vgrid alt_ops series=8x1023 vgrid=1
+operations-over-by-hgrid alt_ops series=8x1023 hgrid=4
+gridlines-over-their-cap-draw-none ok series=8x1023 hgrid=3
+# 8 series of 1022 points is 8176 + 8 = 8184, leaving 8 operations.
+vertical-gridlines-count-once ok series=8x1022 vgrid=1
+horizontal-gridlines-inside-the-range ok series=8x1022 range=1,9 hgrid=2 labels=4x1
+horizontal-gridlines-at-their-cap-are-drawn alt_ops series=8x1022 range=1,63 hgrid=2
+horizontal-cap-counts-from-the-multiple-below ok series=8x1022 range=1,64 hgrid=2 labels=8x1
+
+# Budget of an unsigned producer.
+budget-under-share ok cols=200 rows=24 series=1x1 cell=59,59
+budget-over-share alt_budget cols=200 rows=24 series=1x1 cell=60,59

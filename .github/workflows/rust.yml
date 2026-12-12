@@ -1,0 +1,131 @@
+name: Rust
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all --check
+
+  clippy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
+  # Picks where the macOS jobs run. Our own Mac, in a fresh single-use VM,
+  # only when all of these hold: the repository variable MAC_CI_RUNNER is
+  # "tart", the Mac poller wrote MAC_CI_HEARTBEAT in the last 6 minutes, and
+  # the change comes from a branch of this repository. Otherwise the
+  # GitHub-hosted macOS runner. So a Mac that is off, asleep or whose poller
+  # stopped falls back by itself, and the poller sets MAC_CI_RUNNER to
+  # "hosted" while it moves jobs that waited too long behind a busy Mac.
+  route-macos:
+    runs-on: ubuntu-latest
+    outputs:
+      target: ${{ steps.pick.outputs.target }}
+    steps:
+      - id: pick
+        env:
+          MODE: ${{ vars.MAC_CI_RUNNER }}
+          HEARTBEAT: ${{ vars.MAC_CI_HEARTBEAT }}
+          SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          target=hosted
+          now=$(date +%s)
+          if [ "$MODE" = "tart" ] && [ "$SAME_REPO" = "true" ]; then
+            case "$HEARTBEAT" in
+              ''|*[!0-9]*) echo "no heartbeat from the Mac" ;;
+              *)
+                age=$((now - HEARTBEAT))
+                echo "Mac heartbeat is ${age}s old"
+                if [ "$age" -le 360 ]; then target=mac; fi
+                ;;
+            esac
+          fi
+          echo "macOS jobs run on: $target"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: route-macos
+    # A failed routing job must not skip the tests; an empty output means hosted.
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os == 'macos-latest' && needs.route-macos.outputs.target == 'mac' && fromJSON('["self-hosted","moonbase-mac-tart"]') || matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      # The sealed-shell tests start a real zsh on Linux.
+      - name: Install zsh
+        if: runner.os == 'Linux'
+        run: command -v zsh >/dev/null || sudo apt-get install -y zsh
+      - run: cargo test --locked --workspace
+      - run: cargo test --locked --workspace --all-features
+      # The earlier text rules stay available without the default features and keep their tests.
+      - run: cargo test --locked -p lumen-track0 --no-default-features
+      # A holder without seal requests treats one as an unknown message; that stays tested.
+      - run: cargo test --locked -p lumen-holder --no-default-features
+      # A library that panics with overflow checks wraps in release; the shipped worker must still answer status 4.
+      - run: cargo test --locked --release -p lumen-decoder --test webp_code_length_wrap
+
+  # The Windows decoder sandbox (an app container and a one-process job object)
+  # is only exercised on Windows.
+  decoder-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked -p lumen-decoder --test g4_sandbox -- --nocapture --test-threads=1
+
+  deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cache the audit tools
+        id: tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/audit-tools
+          key: audit-tools-vet-0.10.3-geiger-0.14.0
+      - name: Install the audit tools
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: cargo install --locked --root ~/.cargo/audit-tools cargo-vet@0.10.3 cargo-geiger@0.14.0
+      - name: Dependency audit (every dependency is audited, imported or exempted)
+        run: |
+          export PATH="$HOME/.cargo/audit-tools/bin:$PATH"
+          cargo vet --locked
+      - name: Unsafe-code report is unchanged
+        run: |
+          export PATH="$HOME/.cargo/audit-tools/bin:$PATH"
+          scripts/test-unsafe-report.py
+          scripts/unsafe-report.py check

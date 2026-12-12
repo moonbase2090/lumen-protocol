@@ -1,0 +1,17 @@
+[package]
+name = "lumen-panes"
+description = "Experiment models of a Lumen-aware multiplexer and the outer terminal's pane handling"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+lumen-sealed = { path = "../lumen-sealed" }
+lumen-track0 = { path = "../lumen-track0" }
+sha2 = "0.10"
+
+[lints]
+workspace = true

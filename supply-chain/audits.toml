@@ -1,0 +1,26 @@
+
+# cargo-vet audits file
+
+[[audits.luau0-src]]
+who = "Lumen maintainers"
+criteria = "safe-to-deploy"
+version = "0.24.1+luau748"
+notes = """
+Build helper src/lib.rs read in full: it reads OUT_DIR, TARGET, HOST, LUAU_CXXFLAGS, LUAU_INCLUDE_DIRS and CXXSTDLIB variables, clears its own directory under OUT_DIR, lists the vendored sources and compiles them with the cc crate. No network access, no download, no other program run. Vendored source: every file under luau/{Ast,Bytecode,CodeGen,Common,Compiler,Config,Inliner,Require,VM} is byte-identical to the upstream Luau 0.748 release tag (luau-lang/luau, tag archive SHA-256 810b13d1480a7a2efa66fe356d7e551d2ba3548823a69a4df5a6597f2beb35e5). The only non-upstream code is luau/Custom/src (43 lines, read in full): lua_getmetatablepointer, lua_gcdump and luau_setfflag, none reachable from a script. The VM's C++ itself was not line-reviewed; it is upstream Luau, and Bright runs it only in the separate script worker process.
+"""
+
+[[audits.mlua]]
+who = "Lumen maintainers"
+criteria = "safe-to-deploy"
+version = "0.12.3"
+notes = """
+Read for the luau feature with default features off: memory.rs (the allocator: it counts every allocation, refuses one that crosses the limit, lifts the limit only while mlua pushes its own C functions, and aborts on a failed system allocation), util/error.rs (callback_error: every Rust callback runs inside catch_unwind and a Rust error or panic becomes a Lua error from preallocated storage, so no unwind crosses the C++ frames), and the Luau interrupt path in state.rs (set_interrupt, interrupt_proc: GC-step interrupts are ignored, recursion is refused). Ambient authority: std::fs::read only in AsChunk for paths (a host-side load), std::net only for an error conversion, std::process::abort only on a panic in drop paths. None of it is reachable from a script. 576 unsafe tokens, expected for an FFI binding; the userdata machinery was not read, because Bright's worker registers no userdata types.
+"""
+
+[[audits.mlua-sys]]
+who = "Lumen maintainers"
+criteria = "safe-to-deploy"
+version = "0.14.0"
+notes = """
+Build script (build/main.rs, main_inner.rs, find_vendored.rs) read in full: with the luau feature it reads CARGO_CFG_TARGET_OS and calls luau0_src::Build with codegen off, LUAI_MAXCSTACK 1000000 and vector size 3. No network, no download, no other program run; pkg-config is used only on the non-vendored path, which the luau feature does not take. src/luau holds extern declarations and inline helpers matching the Luau 0.748 C API (148 unsafe tokens across src/luau, lib.rs and macros.rs).
+"""

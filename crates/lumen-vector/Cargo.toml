@@ -1,0 +1,20 @@
+[package]
+name = "lumen-vector"
+description = "Vector drawing for terminal blocks: a validated display list, fixed-point geometry, bounded flattening and pluggable rasterizers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The per-document budget ledger that admission charges (a workspace crate,
+# std only).
+lumen-budget = { path = "../lumen-budget" }
+
+# The wire format of a vector frame (no dependencies of its own).
+lumen-vector-wire = { path = "../lumen-vector-wire" }
+
+[lints]
+workspace = true

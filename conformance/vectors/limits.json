@@ -1,0 +1,560 @@
+{
+ "suite": "limits",
+ "spec": "transport.md#transport.limits",
+ "detector_vectors": [
+  {
+   "id": "frame-size-at-limit",
+   "note": "exactly 1 MiB is accepted by the detector",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f38000100000"
+    },
+    {
+     "fill": "61",
+     "count": 1048576
+    }
+   ],
+   "events": [
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "fill": "61",
+       "count": 1048576
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "track0_vectors": [
+  {
+   "id": "string-at-cap",
+   "kind": 128,
+   "payload": [
+    {
+     "hex": "1000"
+    },
+    {
+     "fill": "61",
+     "count": 4096
+    }
+   ],
+   "expect": {
+    "ok": "paragraph"
+   }
+  },
+  {
+   "id": "string-over-cap",
+   "kind": 128,
+   "payload": [
+    {
+     "hex": "1001"
+    },
+    {
+     "fill": "61",
+     "count": 4097
+    }
+   ],
+   "expect": {
+    "error": "string_too_long"
+   }
+  },
+  {
+   "id": "declared-length-over-cap-no-body",
+   "kind": 128,
+   "payload": [
+    {
+     "hex": "ffff"
+    }
+   ],
+   "expect": {
+    "error": "string_too_long"
+   }
+  },
+  {
+   "id": "sealed-range-kind",
+   "kind": 127,
+   "payload": [
+    {
+     "hex": "00026869"
+    }
+   ],
+   "expect": {
+    "error": "sealed_kind"
+   }
+  },
+  {
+   "id": "unknown-unsealed-kind",
+   "kind": 135,
+   "payload": [
+    {
+     "hex": "00026869"
+    }
+   ],
+   "expect": {
+    "error": "unknown_kind"
+   }
+  },
+  {
+   "id": "trailing-bytes",
+   "kind": 128,
+   "payload": [
+    {
+     "hex": "0002686900"
+    }
+   ],
+   "expect": {
+    "error": "malformed"
+   }
+  },
+  {
+   "id": "esc-in-text",
+   "kind": 128,
+   "payload": [
+    {
+     "hex": "0003611b62"
+    }
+   ],
+   "expect": {
+    "error": "control"
+   }
+  },
+  {
+   "id": "c1-in-text",
+   "kind": 128,
+   "payload": [
+    {
+     "hex": "000461c29b62"
+    }
+   ],
+   "expect": {
+    "error": "control"
+   }
+  },
+  {
+   "id": "invalid-utf8",
+   "kind": 128,
+   "payload": [
+    {
+     "hex": "0001ff"
+    }
+   ],
+   "expect": {
+    "error": "not_utf8"
+   }
+  },
+  {
+   "id": "bad-heading-level",
+   "kind": 129,
+   "payload": [
+    {
+     "hex": "07000174"
+    }
+   ],
+   "expect": {
+    "error": "bad_level"
+   }
+  }
+ ],
+ "escaped_text_vectors": [
+  {
+   "id": "escaped-cap",
+   "input": [
+    {
+     "fill": "61",
+     "count": 10000
+    }
+   ],
+   "max_body_bytes": 256,
+   "suffix": " [10000 bytes]"
+  },
+  {
+   "id": "escaped-controls-worst-case",
+   "input": [
+    {
+     "fill": "01",
+     "count": 256
+    }
+   ],
+   "max_body_bytes": 256,
+   "suffix": " [256 bytes]"
+  }
+ ],
+ "table": [
+  {
+   "id": "frame-size",
+   "value": "1 MiB",
+   "spec": "transport.md#transport.limits",
+   "status": "vector",
+   "vectors": [
+    "frame-size-at-limit",
+    "over-limit-length"
+   ]
+  },
+  {
+   "id": "string-cap",
+   "value": "4 KiB",
+   "spec": "transport.md#transport.limits; grid.md",
+   "status": "vector",
+   "vectors": [
+    "string-at-cap",
+    "string-over-cap"
+   ]
+  },
+  {
+   "id": "escaped-failed-frame",
+   "value": "256 bytes",
+   "spec": "transport.md#transport.limits",
+   "status": "vector",
+   "vectors": [
+    "escaped-cap",
+    "escaped-controls-worst-case"
+   ]
+  },
+  {
+   "id": "image-frame-size",
+   "value": "16 MiB (images, Track B)",
+   "spec": "transport.md#transport.limits",
+   "status": "vector",
+   "vectors": [
+    "image-frame-on-track-b-16-mib-ok",
+    "image-frame-on-track-b-16-mib-plus-1",
+    "a-big-frame-that-is-not-a-track-b-image"
+   ],
+    "covers": "model"
+   },
+   {
+    "id": "image-encoded-length",
+    "value": "1 to 16777216 bytes, checked by the receiver; the parser keeps any declared length",
+    "spec": "images.md#images.frames",
+    "status": "vector",
+    "vectors": [
+     "image-start-length-min",
+     "image-start-length-max",
+     "image-start-length-zero",
+     "image-start-length-over",
+     "length-at-max-reassembled",
+     "length-over-max-refused"
+    ]
+   },
+   {
+    "id": "image-data-chunk",
+    "value": "1 to 262144 bytes",
+    "spec": "images.md#images.frames",
+    "status": "vector",
+    "vectors": [
+     "image-data-one-byte",
+     "image-data-at-chunk-cap",
+     "image-data-over-chunk-cap",
+     "image-data-empty"
+    ]
+   },
+   {
+    "id": "image-frame-header",
+    "value": "1 MiB frame limit, including an image type; a partial or bad header is not a frame",
+    "spec": "transport.md#transport.limits",
+    "status": "vector",
+    "vectors": [
+     "image-header-over-1mib",
+     "image-payload-truncated",
+     "image-partial-header",
+     "image-bad-tag"
+    ]
+   },
+   {
+    "id": "image-alt-string",
+    "value": "4 KiB UTF-8; controls and invalid UTF-8 are malformed",
+    "spec": "transport.md#transport.limits",
+    "status": "vector",
+    "vectors": [
+     "image-alt-at-cap",
+     "image-alt-over-cap",
+     "image-alt-esc",
+     "image-alt-bad-utf8"
+    ]
+   },
+   {
+    "id": "nesting-depth",
+   "value": "32",
+   "spec": "transport.md#transport.limits",
+   "status": "vector",
+   "vectors": [
+    "nesting-depth-32-ok",
+    "nesting-depth-33"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "header-checks",
+   "value": "4096 per second per layer",
+   "spec": "transport.md#transport.limits",
+   "status": "pending",
+   "reason": "needs a clock input in the vector format; covered by Rust unit tests meanwhile"
+  },
+  {
+   "id": "body-checks",
+   "value": "256 per second per layer",
+   "spec": "transport.md#transport.limits",
+   "status": "pending",
+   "reason": "needs a clock input in the vector format; covered by Rust unit tests meanwhile"
+  },
+  {
+   "id": "abort-pin",
+   "value": "more than 3 authenticated aborts in 60 s",
+   "spec": "transport.md",
+   "status": "pending",
+   "reason": "needs a clock and sealed keys in the vector format"
+  },
+  {
+   "id": "frame-min-rate",
+   "value": "16 KiB/s after 2 s",
+   "spec": "transport.md#transport.limits",
+   "status": "pending",
+   "reason": "needs a clock input in the vector format"
+  },
+  {
+   "id": "blocks-per-document",
+   "value": "100,000",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "blocks-local-fills-the-whole-budget",
+    "blocks-one-producer-holds-half-of-the-remainder",
+    "blocks-producers-cannot-reach-the-local-reserve"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "patches-per-block",
+   "value": "10,000 per second",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "patches-per-block-10000-per-second"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "patches-per-document",
+   "value": "50,000 per second",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "patches-per-document-50000-per-second",
+    "a-refused-patch-batch-is-not-counted-by-the-document"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "shaping-cache",
+   "value": "64 MiB",
+   "spec": "security.md#security.limits; layout.md#layout.limits",
+   "status": "vector",
+   "vectors": [
+    "shaping_cache_bytes-local-fills-the-whole-budget",
+    "shaping_cache_bytes-one-producer-holds-half-of-the-remainder",
+    "shaping_cache_bytes-producers-cannot-reach-the-local-reserve"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "table-size",
+   "value": "256 columns, 100,000 cells",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "table-256-columns-100000-cells-ok",
+    "table-257-columns",
+    "table-100001-cells"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "grids-per-document",
+   "value": "64",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "grids-local-fills-the-whole-budget",
+    "grids-one-producer-holds-half-of-the-remainder",
+    "grids-producers-cannot-reach-the-local-reserve"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "grid-cells-per-document",
+   "value": "4 million",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "grid_cells-local-fills-the-whole-budget",
+    "grid_cells-one-producer-holds-half-of-the-remainder",
+    "grid_cells-producers-cannot-reach-the-local-reserve"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "scrollback-per-document",
+   "value": "64 MiB",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "scrollback_bytes-local-fills-the-whole-budget",
+    "scrollback_bytes-one-producer-holds-half-of-the-remainder",
+    "scrollback_bytes-producers-cannot-reach-the-local-reserve"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "frames-per-producer",
+   "value": "2,000 per second",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "frames-per-producer-2000-per-second",
+    "the-window-slides",
+    "a-refused-frame-is-not-counted",
+    "a-clock-that-goes-backwards-counts-as-no-time-passing",
+    "producers-have-their-own-windows"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "bytes-per-producer",
+   "value": "8 MiB per second",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "bytes-per-producer-8-mib-per-second"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "decoded-images",
+   "value": "256 MiB per session",
+   "spec": "security.md#security.limits; images.md",
+   "status": "vector",
+   "vectors": [
+    "decoded-images-live-budget-is-256-mib",
+    "the-largest-legal-image-fits-one-producers-budget",
+    "with-four-panes-an-unsigned-producer-cannot-hold-the-largest-legal-image",
+    "image-4000-square-is-exactly-16-megapixels",
+    "image-641-by-24961-is-one-pixel-over-16-megapixels",
+    "image-4001-by-4000-is-over-16-megapixels"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "gpu-textures",
+   "value": "512 MiB",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "gpu-textures-are-a-separate-512-mib-budget",
+    "gpu_texture_bytes-local-fills-the-whole-budget",
+    "gpu_texture_bytes-one-producer-holds-half-of-the-remainder",
+    "gpu_texture_bytes-producers-cannot-reach-the-local-reserve"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "layers",
+   "value": "at most 8",
+   "spec": "security.md#security.limits",
+   "status": "vector",
+   "vectors": [
+    "layers-8-ok",
+    "layers-9"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "budget-local-reserve",
+   "value": "25% of every budget reserved for local use",
+   "spec": "security.md#security.budget-shares",
+   "status": "vector",
+   "vectors": [
+    "blocks-producers-cannot-reach-the-local-reserve",
+    "decoded_image_bytes-producers-cannot-reach-the-local-reserve",
+    "gpu_texture_bytes-producers-cannot-reach-the-local-reserve"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "budget-producer-share",
+   "value": "no producer over 50% of the remainder",
+   "spec": "security.md#security.budget-shares",
+   "status": "vector",
+   "vectors": [
+    "blocks-one-producer-holds-half-of-the-remainder",
+    "decoded_image_bytes-one-producer-holds-half-of-the-remainder",
+    "gpu_texture_bytes-one-producer-holds-half-of-the-remainder"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "budget-unsigned-share",
+   "value": "25% of each budget for an unauthenticated producer",
+   "spec": "trust.md#trust.must4-budgets",
+   "status": "vector",
+   "vectors": [
+    "blocks-unsigned-producers-share-a-quarter",
+    "decoded_image_bytes-unsigned-producers-share-a-quarter",
+    "gpu_texture_bytes-unsigned-producers-share-a-quarter",
+    "unsigned-producer-has-a-quarter-of-each-rate",
+    "unsigned-rates-are-split-across-four-panes",
+    "decoded_image_bytes-the-unsigned-quarter-is-split-across-four-panes"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "control-channel-message",
+   "value": "128 bytes, queue of 16",
+   "spec": "sealed-layers.md",
+   "status": "pending",
+   "reason": "no holder or seal channel yet"
+  },
+  {
+   "id": "track-b-marker-buffer",
+   "value": "4 MiB, 256 pending ids, 5 s timeout",
+   "spec": "transport.md#transport.track-b",
+   "status": "pending",
+   "reason": "no Track B side channel yet"
+  },
+  {
+   "id": "track-b-socket-path",
+   "value": "under 104 bytes",
+   "spec": "transport.md#transport.track-b",
+   "status": "pending",
+   "reason": "no Track B side channel yet"
+  },
+  {
+   "id": "decoder-limits",
+   "value": "512 MiB memory, 2 s CPU per image",
+   "spec": "images.md; conformance.md#gate.decoder",
+   "status": "pending",
+   "reason": "no out-of-process decoder yet"
+  },
+  {
+   "id": "grid-winsize",
+   "value": "1000 cols x 500 rows",
+   "spec": "grid.md",
+   "status": "vector",
+   "vectors": [
+    "grid-1000-by-500-ok",
+    "grid-1001-columns",
+    "grid-501-rows",
+    "grid-zero-columns"
+   ],
+   "covers": "model"
+  },
+  {
+   "id": "sigwinch-rate",
+   "value": "20 per second per grid",
+   "spec": "grid.md",
+   "status": "pending",
+   "reason": "no grid yet"
+  }
+ ]
+}

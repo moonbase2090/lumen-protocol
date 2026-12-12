@@ -1,0 +1,52 @@
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+# 2026-12-06: pin-project-lite 0.2.17 was yanked upstream with no security
+# advisory (macro soundness fix in 0.2.19). Cargo.lock is frozen by the decoder
+# release gate; bump pin-project-lite to 0.2.19 together with the next decoder
+# re-fuzz and drop this ignore.
+ignore = [
+    { crate = "pin-project-lite@0.2.17", reason = "yanked upstream with no advisory; lockfile is frozen by the decoder release gate, bump lands with the next decoder re-fuzz" },
+    # 2026-12-09: serde, serde_core and serde_derive 1.0.229 were yanked
+    # upstream with no security advisory. serde is in the terminal's graph
+    # (lumen-term), not the decoder's. Cargo.lock is frozen by the decoder
+    # release gate. Expires 2027-01-09: bump serde to a non-yanked release with
+    # the next decoder re-fuzz, or by that date, and drop these three ignores.
+    { crate = "serde@1.0.229", reason = "yanked upstream with no advisory; lockfile frozen by the decoder release gate; expires 2027-01-09" },
+    { crate = "serde_core@1.0.229", reason = "yanked upstream with no advisory; lockfile frozen by the decoder release gate; expires 2027-01-09" },
+    { crate = "serde_derive@1.0.229", reason = "yanked upstream with no advisory; lockfile frozen by the decoder release gate; expires 2027-01-09" },
+    # 2026-12-07: serde_json 1.0.154 is only used in test/tooling crates
+    # (lumen-decoder-tools, lumen-evidence, dev-dep of lumen-conformance) and
+    # never in shipped binaries (lumen-term, lumen-decoder). Cargo.lock is
+    # frozen by the decoder release gate; bump serde_json to >=1.0.157 together
+    # with the next decoder re-fuzz and drop all three ignores.
+    { id = "RUSTSEC-2026-0649", reason = "serde_json is test/tooling-only; lockfile frozen by the decoder release gate, bump lands with the next decoder re-fuzz" },
+    { id = "RUSTSEC-2026-0650", reason = "serde_json is test/tooling-only; lockfile frozen by the decoder release gate, bump lands with the next decoder re-fuzz" },
+    { id = "RUSTSEC-2026-0659", reason = "serde_json is test/tooling-only and no code deserializes a map with a boolean key; lockfile frozen by the decoder release gate, bump lands with the next decoder re-fuzz" },
+]
+
+[licenses]
+version = 2
+allow = ["MIT", "Apache-2.0", "Unicode-3.0", "Zlib", "BSD-3-Clause", "ISC"]
+confidence-threshold = 0.9
+
+# zune-jpeg is pinned to a release candidate (=0.5.16-rc3) in crates/lumen-decoder:
+# 0.5.15, the last stable release, panics on malformed JPEGs (tests/jpeg_panics.rs
+# keeps the 16 inputs). Pre-release versions are allowed by these checks; move to
+# 0.5.16 stable when it ships and drop the exact pin of a release candidate.
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-git = [
+    "https://github.com/moonbase2090/Prismattyc",
+    "https://github.com/moonbase2090/lunatui",
+    "https://github.com/moonbase2090/graphite",
+]

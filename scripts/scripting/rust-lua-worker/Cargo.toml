@@ -1,0 +1,25 @@
+[package]
+name = "rust-lua-worker"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Spike worker: pure-Rust Lua candidates in the scripting harness"
+
+# A standalone workspace and lock file: the repository's own lock file and
+# deny.toml are not touched by this spike.
+[workspace]
+
+[features]
+lunita = ["dep:lunita"]
+piccolo = ["dep:piccolo"]
+luars = ["dep:luars"]
+omnilua = ["dep:omnilua"]
+
+[dependencies]
+lunita = { version = "=0.1.2", optional = true }
+piccolo = { version = "=0.3.3", optional = true }
+luars = { version = "=0.26.3", optional = true, features = ["sandbox"] }
+omnilua = { version = "=0.7.6", optional = true, default-features = false, features = ["coroutine", "utf8"] }
+
+[profile.release]
+opt-level = 2

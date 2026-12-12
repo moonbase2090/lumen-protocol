@@ -1,0 +1,22 @@
+[package]
+name = "lumen-arm-a"
+description = "Phase 0.5 Arm A: sealed-only rich rendering policy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+lumen-detector = { path = "../lumen-detector" }
+lumen-sealed = { path = "../lumen-sealed" }
+lumen-track0 = { path = "../lumen-track0" }
+lumen-vector-wire = { path = "../lumen-vector-wire" }
+
+[dev-dependencies]
+lumen-arm-b = { path = "../lumen-arm-b" }
+lumen-harness = { path = "../lumen-harness" }
+
+[lints]
+workspace = true

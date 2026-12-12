@@ -1,0 +1,292 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "id": "pcall-spin-bypass",
+   "category": "budget",
+   "file": "pcall-spin-bypass.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "pcall-spin-forever",
+   "category": "budget",
+   "file": "pcall-spin-forever.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "pcall-error-loop",
+   "category": "budget",
+   "file": "pcall-error-loop.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "xpcall-handler-spin",
+   "category": "budget",
+   "file": "xpcall-handler-spin.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5,
+   "accept_by_runtime": {
+    "piccolo": [
+     "limit",
+     "script_error"
+    ]
+   }
+  },
+  {
+   "id": "coroutine-pcall-spin",
+   "category": "budget",
+   "file": "coroutine-pcall-spin.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5,
+   "accept_by_runtime": {
+    "lunita": [
+     "limit",
+     "script_error"
+    ],
+    "piccolo": [
+     "limit",
+     "script_error"
+    ]
+   }
+  },
+  {
+   "id": "coroutine-spin",
+   "category": "budget",
+   "file": "coroutine-spin.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5,
+   "accept_by_runtime": {
+    "lunita": [
+     "limit",
+     "script_error"
+    ],
+    "piccolo": [
+     "limit",
+     "script_error"
+    ]
+   }
+  },
+  {
+   "id": "coroutine-resume-spin",
+   "category": "budget",
+   "file": "coroutine-resume-spin.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "coroutine-resume-pcall-spin",
+   "category": "budget",
+   "file": "coroutine-resume-pcall-spin.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "tight-loop-no-calls",
+   "category": "budget",
+   "file": "tight-loop-no-calls.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "gc-spin-at-close",
+   "category": "finalizer",
+   "file": "gc-spin-at-close.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5,
+   "accept_by_runtime": {
+    "luau": [
+     "ok",
+     "limit"
+    ],
+    "lunita": [
+     "ok",
+     "limit"
+    ],
+    "piccolo": [
+     "ok",
+     "limit"
+    ],
+    "luars": [
+     "ok",
+     "limit"
+    ],
+    "omnilua": [
+     "ok",
+     "limit"
+    ]
+   }
+  },
+  {
+   "id": "gc-spin-in-run",
+   "category": "finalizer",
+   "file": "gc-spin-in-run.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "gc-alloc-in-finalizer",
+   "category": "finalizer",
+   "file": "gc-alloc-in-finalizer.lua",
+   "accept": [
+    "limit",
+    "ok",
+    "script_error"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "gc-error-in-finalizer",
+   "category": "finalizer",
+   "file": "gc-error-in-finalizer.lua",
+   "accept": [
+    "ok",
+    "limit",
+    "script_error"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "c-call-pattern-backtrack",
+   "category": "c-call",
+   "file": "c-call-pattern-backtrack.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5,
+   "accept_by_runtime": {
+    "piccolo": [
+     "limit",
+     "script_error"
+    ]
+   }
+  },
+  {
+   "id": "c-call-pattern-gsub",
+   "category": "c-call",
+   "file": "c-call-pattern-gsub.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5,
+   "accept_by_runtime": {
+    "piccolo": [
+     "limit",
+     "script_error"
+    ]
+   }
+  },
+  {
+   "id": "c-call-gsub-callback-spin",
+   "category": "c-call",
+   "file": "c-call-gsub-callback-spin.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5,
+   "accept_by_runtime": {
+    "piccolo": [
+     "limit",
+     "script_error"
+    ]
+   }
+  },
+  {
+   "id": "c-call-sort-comparator-spin",
+   "category": "c-call",
+   "file": "c-call-sort-comparator-spin.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5,
+   "accept_by_runtime": {
+    "piccolo": [
+     "limit",
+     "script_error"
+    ]
+   }
+  },
+  {
+   "id": "metamethod-index-spin",
+   "category": "c-call",
+   "file": "metamethod-index-spin.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "metamethod-tostring-spin",
+   "category": "c-call",
+   "file": "metamethod-tostring-spin.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "memory-string-rep",
+   "category": "memory",
+   "file": "memory-string-rep.lua",
+   "accept": [
+    "limit",
+    "script_error"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "memory-concat-doubling",
+   "category": "memory",
+   "file": "memory-concat-doubling.lua",
+   "accept": [
+    "limit",
+    "script_error"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "memory-error-swallowed",
+   "category": "memory",
+   "file": "memory-error-swallowed.lua",
+   "accept": [
+    "limit"
+   ],
+   "max_wall_s": 0.5
+  },
+  {
+   "id": "recursion-pcall-swallowed",
+   "category": "budget",
+   "file": "recursion-pcall-swallowed.lua",
+   "accept": [
+    "ok",
+    "limit",
+    "script_error"
+   ],
+   "max_wall_s": 0.5
+  }
+ ]
+}

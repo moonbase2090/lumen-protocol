@@ -1,0 +1,491 @@
+{
+ "suite": "framing",
+ "spec": "transport.md#transport.limits, Framing robustness",
+ "vectors": [
+  {
+   "id": "intro-esc",
+   "note": "ESC _ introducer, frame between text",
+   "input": [
+    {
+     "hex": "611b5f8a4c554d454e01f380000000040002686962"
+    }
+   ],
+   "events": [
+    {
+     "output": {
+      "hex": "61"
+     }
+    },
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "00026869"
+      }
+     }
+    },
+    {
+     "output": {
+      "hex": "62"
+     }
+    }
+   ]
+  },
+  {
+   "id": "intro-c1",
+   "note": "8-bit C1 introducer",
+   "input": [
+    {
+     "hex": "619f8a4c554d454e01f380000000040002686962"
+    }
+   ],
+   "events": [
+    {
+     "output": {
+      "hex": "61"
+     }
+    },
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "00026869"
+      }
+     }
+    },
+    {
+     "output": {
+      "hex": "62"
+     }
+    }
+   ]
+  },
+  {
+   "id": "intro-utf8-c1",
+   "note": "UTF-8 form of the C1 introducer",
+   "input": [
+    {
+     "hex": "61c29f8a4c554d454e01f380000000040002686962"
+    }
+   ],
+   "events": [
+    {
+     "output": {
+      "hex": "61"
+     }
+    },
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "00026869"
+      }
+     }
+    },
+    {
+     "output": {
+      "hex": "62"
+     }
+    }
+   ]
+  },
+  {
+   "id": "two-frames",
+   "note": "back to back",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f38000000004000268691b5f8a4c554d454e01f3800000000400026869"
+    }
+   ],
+   "events": [
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "00026869"
+      }
+     }
+    },
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "00026869"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "empty-payload",
+   "note": "zero-length payload is a frame",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f38000000000"
+    }
+   ],
+   "events": [
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wrong-tag",
+   "note": "failed header: introducer withheld, the 13 header bytes after it are escaped text, the rest is output",
+   "input": [
+    {
+     "hex": "781b5f4e4f5441544147588000000001797a"
+    }
+   ],
+   "events": [
+    {
+     "output": {
+      "hex": "78"
+     }
+    },
+    {
+     "escaped": {
+      "hex": "4e4f5441544147588000000001"
+     }
+    },
+    {
+     "output": {
+      "hex": "797a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "frame-after-failed-header",
+   "note": "a real frame right after a failed header is still found; the escaped span ends where its introducer starts",
+   "input": [
+    {
+     "hex": "1b5f42414442414442411b5f8a4c554d454e01f3800000000400026869"
+    }
+   ],
+   "events": [
+    {
+     "escaped": {
+      "hex": "4241444241444241"
+     }
+    },
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "00026869"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "introducer-before-real-frame",
+   "note": "an introducer whose header fails, directly followed by a real frame: the real frame is found",
+   "input": [
+    {
+     "hex": "1b5f1b5f8a4c554d454e01f3800000000400026869"
+    }
+   ],
+   "events": [
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "00026869"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "utf8-continuation-9f",
+   "note": "0x9F continuing a UTF-8 sequence (U+27DF) is text, not an introducer",
+   "input": [
+    {
+     "hex": "e29f9f1b5f8a4c554d454e01f3800000000400026869"
+    }
+   ],
+   "events": [
+    {
+     "output": {
+      "hex": "e29f9f"
+     }
+    },
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "00026869"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "partial-introducer-at-end",
+   "note": "an incomplete introducer at end of stream is released as output",
+   "input": [
+    {
+     "hex": "611b"
+    }
+   ],
+   "events": [
+    {
+     "output": {
+      "hex": "611b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "introducer-alone-at-end",
+   "note": "a complete introducer with no header at end of stream is withheld",
+   "input": [
+    {
+     "hex": "611b5f"
+    }
+   ],
+   "events": [
+    {
+     "output": {
+      "hex": "61"
+     }
+    }
+   ]
+  },
+  {
+   "id": "partial-header-at-end",
+   "note": "a partial header at end of stream: introducer withheld, the partial header is escaped text",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d"
+    }
+   ],
+   "events": [
+    {
+     "escaped": {
+      "hex": "8a4c554d"
+     }
+    }
+   ]
+  },
+  {
+   "id": "unsealed-header-covers-later-frame",
+   "note": "an unsealed header whose declared length covers a later frame: the frame ends truncated at the introducer plus tag, the later frame is found",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f380000001f46162631b5f8a4c554d454e01f3050000000767656e75696e656166746572"
+    }
+   ],
+   "events": [
+    {
+     "truncated": {
+      "hex": "616263"
+     }
+    },
+    {
+     "frame": {
+      "kind": 5,
+      "payload": {
+       "hex": "67656e75696e65"
+      }
+     }
+    },
+    {
+     "output": {
+      "hex": "6166746572"
+     }
+    }
+   ]
+  },
+  {
+   "id": "unsealed-trigger-at-payload-start",
+   "note": "the trigger is the first thing in the payload: the truncated frame is empty",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f380000000641b5f8a4c554d454e01f3050000000178"
+    }
+   ],
+   "events": [
+    {
+     "truncated": {
+      "hex": ""
+     }
+    },
+    {
+     "frame": {
+      "kind": 5,
+      "payload": {
+       "hex": "78"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "unsealed-trigger-c1-forms",
+   "note": "the 8-bit and UTF-8 C1 introducers followed by the tag also end an unsealed payload",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f38000000064619f8a4c554d454e01f30500000001781b5f8a4c554d454e01f3800000006462c29f8a4c554d454e01f3050000000179"
+    }
+   ],
+   "events": [
+    {
+     "truncated": {
+      "hex": "61"
+     }
+    },
+    {
+     "frame": {
+      "kind": 5,
+      "payload": {
+       "hex": "78"
+      }
+     }
+    },
+    {
+     "truncated": {
+      "hex": "62"
+     }
+    },
+    {
+     "frame": {
+      "kind": 5,
+      "payload": {
+       "hex": "79"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bare-introducer-bytes-in-payload-are-payload",
+   "note": "length bytes 00 9F, 00 1B 5F and E2 9F 9F are payload: these valid frames parse whole",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f380000000a1009f6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161611b5f8a4c554d454e01f3800000001d001b5f62626262626262626262626262626262626262626262626262621b5f8a4c554d454e01f380000000050003e29f9f"
+    }
+   ],
+   "events": [
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "009f616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161"
+      }
+     }
+    },
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "001b5f6262626262626262626262626262626262626262626262626262"
+      }
+     }
+    },
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "0003e29f9f"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "utf8-continuation-9f-in-payload",
+   "note": "a raw 9F that continues a UTF-8 sequence inside an unsealed payload is text: E2 9F then the tag is one whole frame",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f3800000000ae29f8a4c554d454e01f3"
+    }
+   ],
+   "events": [
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "e29f8a4c554d454e01f3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sealed-range-region-is-not-scanned",
+   "note": "a frame of a sealed-range type is delimited by its accepted header, so a frame-looking run inside it is payload",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f3030000001361621b5f8a4c554d454e01f30500000002696e"
+    }
+   ],
+   "events": [
+    {
+     "frame": {
+      "kind": 3,
+      "payload": {
+       "hex": "61621b5f8a4c554d454e01f30500000002696e"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "truncated-payload",
+   "note": "header complete, payload cut short",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f3800000000a616263"
+    }
+   ],
+   "events": [
+    {
+     "truncated": {
+      "hex": "616263"
+     }
+    }
+   ]
+  },
+  {
+   "id": "over-limit-length",
+   "note": "declared length one past 1 MiB: header refused, never used to skip input",
+   "input": [
+    {
+     "hex": "1b5f8a4c554d454e01f38000100001"
+    },
+    {
+     "hex": "1b5f8a4c554d454e01f3800000000400026869"
+    }
+   ],
+   "events": [
+    {
+     "rejected": {
+      "hex": "1b5f8a4c554d454e01f38000100001"
+     }
+    },
+    {
+     "escaped": {
+      "hex": "8a4c554d454e01f38000100001"
+     }
+    },
+    {
+     "frame": {
+      "kind": 128,
+      "payload": {
+       "hex": "00026869"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

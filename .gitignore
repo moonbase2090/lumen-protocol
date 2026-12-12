@@ -1,0 +1,20 @@
+/target
+
+# Local evidence output
+out/
+
+__pycache__/
+*.pyc
+
+# Scorecard output
+.sc/
+
+# Coverage output from instrumented test runs
+*.profraw
+
+# Scripting spike worker build output
+/scripts/scripting/lua-worker/target*/
+/scripts/scripting/rust-lua-worker/target*/
+
+# macOS Finder files
+.DS_Store

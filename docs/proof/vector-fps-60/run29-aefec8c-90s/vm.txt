@@ -1,0 +1,16 @@
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+Apple M5 Max (Virtual)
+4
+8589934592
+arm64
+host load gate met: yes (limit 6)
+host at start: 3.19 4.81 5.29 (one, five, fifteen minute load); 18 host cores
+running VMs at start: 1
+CPU usage: 0.23% user, 1.17% sys, 98.58% idle 
+19:37  up 2 mins, 2 users, load averages: 9.45 9.57 4.39
+host at end: 5.32 4.82 5.22
+after the run:
+CPU usage: 0.23% user, 0.95% sys, 98.80% idle 
+running VMs at end: 1

@@ -1,0 +1,23 @@
+# Gate records for the shipped build: platform, decoder build identity,
+# image-path build identity, decoder gate, decoder memory gate. A line that
+# starts with # is a comment. A build whose identities have no line here shows
+# the alt text.
+#
+# The Lumen maintainers waived a dedicated fuzz campaign for this pair of build identities,
+# which differ from the previous pair only by the lockfile entries for GPU
+# present on macOS (wgpu and pollster). The decoder gate carries forward the
+# earlier guarded runs described in decoder-ledger.json. The seven decoder
+# memory checks passed on Linux and macOS for the previous pair at source
+# revision 628216d5 (workflow run 48710792264). At this change's head
+# 9d186ddb all seven passed again on Linux and macOS (workflow run 48835110336).
+#
+# Waiver, 2026-12-11 08:43 MDT, the Lumen maintainers: "yes waive the fuzz compaign". Scope:
+# the Cargo.lock change for wgpu and pollster (GPU present on macOS) only. The
+# seven decoder memory checks are still required at the final head; if any fails
+# there, this waiver does not cover it and the merge stops.
+#
+# There is no windows line on purpose: images are not supported on Windows in
+# v0, because the Windows console cannot carry the binary image frames, so a
+# Windows build stays locked and shows the alt text (see spec/v0/platforms.md).
+linux a8a21f8338fd3ae26074a6b7c8feb1690d553a5e77c31f791c904be1e506943b e5973f0ef2b173e5902733c2add3ed01f2b68ff91ef74bf15aea5bc40630dd4a pass pass
+macos a8a21f8338fd3ae26074a6b7c8feb1690d553a5e77c31f791c904be1e506943b e5973f0ef2b173e5902733c2add3ed01f2b68ff91ef74bf15aea5bc40630dd4a pass pass

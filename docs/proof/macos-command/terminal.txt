@@ -1,0 +1,5 @@
+Terminal.app, same login zsh before and after installation
+command not found: bright
+/usr/local/bin/bright
+settings: no file; the defaults apply
+Bundle signature verified after install.

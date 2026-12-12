@@ -1,0 +1,10 @@
+{
+ "guest_cpus": 4,
+ "guest_os": "Darwin 25.6.0 arm64",
+ "runs": 50,
+ "wall_median_s": 0.002,
+ "wall_p95_s": 0.0025,
+ "wall_max_s": 0.0028,
+ "peak_rss_max": 1949696,
+ "rss_floor": 1294336
+}
