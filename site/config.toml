@@ -16,6 +16,6 @@ external_links_no_follow = false
 internal_level = "error"
 
 [extra]
-repo = "https://github.com/moonbase2090/lumen"
+repo = "https://github.com/moonbase2090/lumen-protocol"
 security_email = "security@lumenprotocol.org"
 spec_status = "v0 · revision 28 (frozen snapshot)"

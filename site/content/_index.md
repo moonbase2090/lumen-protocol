@@ -14,7 +14,7 @@ Lumen is a new protocol rather than another escape-code extension. Grid blocks g
 
 ## Status
 
-`lumen-term` has a native window backend behind the off-by-default `window` feature. It is implemented and tested on Linux, macOS and Windows, and a real native window was captured on each: Linux under X11 on a virtual display, macOS in a clean virtual machine, and Windows on a dedicated test profile. None of these was a physical display.
+**Bright** ([brightterm.app](https://brightterm.app)) is the reference terminal built on Lumen, shipping for macOS (Apple Silicon), Linux (`x86_64` & `ARM64`), and signed Windows (`x64`) via [bright-releases](https://github.com/moonbase2090/bright-releases), with an instant browser sandbox at [try.brightterm.app](https://try.brightterm.app).
 
 The current public draft is **Lumen Protocol v0, revision 28 (frozen snapshot)**. It is not stable, and breaking changes are expected. [Read the spec](@/spec/v0/_index.md). The decisions behind it and the risks accepted are on the [decisions page](@/decisions.md).
 
@@ -24,13 +24,13 @@ The current public draft is **Lumen Protocol v0, revision 28 (frozen snapshot)**
 <li class="phase phase-done">
 <div class="phase-body">
 <div class="phase-heading"><span class="phase-state">Done</span><h3>Phase 0.5</h3></div>
-<p>The decision step is finished. The Lumen maintainers adopted Arm B for v0: Track 0 rich everywhere, with the sealed upgrade, and multiplexer panes keep the sealed relay. The evidence and the unmeasured work are in <a href="https://github.com/moonbase2090/lumen/blob/main/docs/phase-0.5/decision.md">the decision record</a>.</p>
+<p>The decision step is finished. The Lumen maintainers adopted Arm B for v0: Track 0 rich everywhere, with the sealed upgrade, and multiplexer panes keep the sealed relay. The evidence and the unmeasured work are in <a href="https://github.com/moonbase2090/lumen-protocol/blob/main/docs/phase-0.5/decision.md">the decision record</a>.</p>
 </div>
 </li>
 <li class="phase phase-current" aria-current="step">
 <div class="phase-body">
 <div class="phase-heading"><span class="phase-state">Current</span><h3>Phase 1</h3></div>
-<p>Lumen is in Phase 1 on Arm B, the chosen v0 design. Work continues in the terminal, decoder, image path, resource model, and sealed shell. The <a href="https://github.com/moonbase2090/lumen#status">README status</a> lists what works and what remains.</p>
+<p>Lumen is in Phase 1 on Arm B, the chosen v0 design. The open protocol crates, conformance vectors, sandboxed image decoder, resource model, and Linux sealed shell holder live in <a href="https://github.com/moonbase2090/lumen-protocol">moonbase2090/lumen-protocol</a>.</p>
 </div>
 </li>
 <li class="phase phase-later">
@@ -51,7 +51,7 @@ The current public draft is **Lumen Protocol v0, revision 28 (frozen snapshot)**
 <li class="progress-item is-done"><div class="progress-head"><h5>Off-thread drawing in bands</h5><span class="chip chip-done">Done</span></div><p>A large list can be drawn on a worker thread, a band of rows at a time, so the render thread never waits. Each vector block keeps its admission, memory charge and drawing together.</p></li>
 <li class="progress-item is-done"><div class="progress-head"><h5>Reference workload corpus</h5><span class="chip chip-done">Done</span></div><p>Realistic large drawings (multi-series charts, scatter plots, node diagrams, icon sets, map lines, dashed art and heavy strokes) with a report of their sizes and draw times, used to size the limits.</p></li>
 <li class="progress-item is-done"><div class="progress-head"><h5>Chart block</h5><span class="chip chip-done">Done</span></div><p>A program sends series data and a style, and the terminal draws the chart: smooth lines, gradient fills, bars, gridlines and labels. A chart that is off, refused or over a cap shows its alt text, and <code>charts = false</code> always shows it.</p></li>
-<li class="progress-item is-active"><div class="progress-head"><h5>Vector drawings in Bright</h5><span class="chip chip-active">In progress</span></div><p>Bright does not draw vector lists yet. Connecting the crate to the terminal, so a program can send a drawing and have it shown, is under review.</p></li>
+<li class="progress-item is-done"><div class="progress-head"><h5>Vector drawings in Bright</h5><span class="chip chip-done">Done</span></div><p>Bright renders Lumen vector lists, live charts, and 60 FPS GPU Luau presenters natively across macOS (Metal), Linux, and Windows.</p></li>
 </ul></section>
 <section class="progress-group" aria-labelledby="pg-window"><h4 id="pg-window">Bright window</h4><ul class="progress-list">
 <li class="progress-item is-done"><div class="progress-head"><h5>Windows, tabs and panes</h5><span class="chip chip-done">Done</span></div><p>Several windows, each with tabs that can be renamed and split into panes. Size, position and zoom are kept between launches.</p></li>
@@ -74,6 +74,6 @@ The current public draft is **Lumen Protocol v0, revision 28 (frozen snapshot)**
 <li class="progress-item is-done"><div class="progress-head"><h5>Frame timing tools</h5><span class="chip chip-done">Done</span></div><p>A frame timing example, an opt-in per-redraw frame log and a load script, for comparing redraw cost.</p></li>
 </ul></section>
 </div>
-<p class="progress-foot">Release: Bright 0.1.0 for macOS. The disk image is Bright-0.1.0.dmg. Linux and Windows packages are coming shortly. Install steps are in the <a rel="noreferrer external" href="https://github.com/moonbase2090/lumen#install">README</a>. Notes are in the <a href="https://github.com/moonbase2090/lumen/blob/main/CHANGELOG.md">changelog</a>. <a href="/bright/">Detailed notes</a>.</p>
+<p class="progress-foot">Release: <strong>Bright v0.1.5</strong> is available for macOS (Apple Silicon), Linux (x86_64 &amp; ARM64), and signed Windows (x64) at <a rel="noreferrer external" href="https://brightterm.app">brightterm.app</a> and <a rel="noreferrer external" href="https://github.com/moonbase2090/bright-releases/releases/tag/v0.1.5">bright-releases</a>. Try it in your browser at <a rel="noreferrer external" href="https://try.brightterm.app">try.brightterm.app</a>. <a href="/bright/">Detailed notes</a>.</p>
 
 </section>

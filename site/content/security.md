@@ -8,7 +8,7 @@ Security is Lumen's prime directive. Please report vulnerabilities privately, ne
 
 ## Report privately
 
-1. **GitHub private vulnerability reporting** on [github.com/moonbase2090/lumen](https://github.com/moonbase2090/lumen/security/advisories/new) (Security tab, then *Report a vulnerability*).
+1. **GitHub private vulnerability reporting** on [github.com/moonbase2090/lumen-protocol](https://github.com/moonbase2090/lumen-protocol/security/advisories/new) (Security tab, then *Report a vulnerability*).
 2. **Email** [security@lumenprotocol.org](mailto:security@lumenprotocol.org). The address is also listed in [`/.well-known/security.txt`](/.well-known/security.txt).
 3. Include the affected component, the spec version or revision, reproduction steps and the impact.
 
