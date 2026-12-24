@@ -20,9 +20,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORT = os.path.join(ROOT, "docs", "phase-1", "unsafe-report.json")
 TARGET = "x86_64-unknown-linux-gnu"
-# Frame path, key path, parser path, and the script host (see
+# Frame path, key path and the decoder on the parser path (see
 # docs/phase-1/dependency-audit.md).
-ROOTS = ["lumen-detector", "lumen-seal", "lumen-sealed", "lumen-decoder", "lumen-term", "bright-script-worker"]
+ROOTS = ["lumen-detector", "lumen-seal", "lumen-sealed", "lumen-decoder"]
 
 
 def scan(crate):

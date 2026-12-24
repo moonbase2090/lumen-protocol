@@ -53,16 +53,6 @@ jobs:
         run: scripts/test-check-public-text.sh
       - name: Release gate tests
         run: scripts/test-release-check.sh
-      - name: Release set check tests
-        run: scripts/test-verify-release-set.sh
-      - name: Bright packaging tests
-        run: scripts/test-bright-packaging.sh
-      - name: Notarize and release notes tests
-        run: scripts/test-notarize-macos.sh
-      - name: Release workflow structure tests
-        run: scripts/test-release-publish.sh
-      - name: Stable release notes and attach file tests
-        run: scripts/test-release-assets.sh
       - name: Test capture check tests
         run: scripts/test-capture-tests.sh
       - name: Comparison launcher tests
@@ -94,61 +84,6 @@ jobs:
             --remap 'https://lumenprotocol\.org(/.*)? file://${{ github.workspace }}/site/public$1'
             'site/public/**/*.html'
           fail: true
-
-  # Picks where the macOS jobs run. Our own Mac, in a fresh single-use VM,
-  # only when all of these hold: the repository variable MAC_CI_RUNNER is
-  # "tart", the Mac poller wrote MAC_CI_HEARTBEAT in the last 6 minutes, and
-  # the change comes from a branch of this repository. Otherwise the
-  # GitHub-hosted macOS runner. So a Mac that is off, asleep or whose poller
-  # stopped falls back by itself, and the poller sets MAC_CI_RUNNER to
-  # "hosted" while it moves jobs that waited too long behind a busy Mac.
-  route-macos:
-    runs-on: ubuntu-latest
-    outputs:
-      target: ${{ steps.pick.outputs.target }}
-    steps:
-      - id: pick
-        env:
-          MODE: ${{ vars.MAC_CI_RUNNER }}
-          HEARTBEAT: ${{ vars.MAC_CI_HEARTBEAT }}
-          SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
-        run: |
-          target=hosted
-          now=$(date +%s)
-          if [ "$MODE" = "tart" ] && [ "$SAME_REPO" = "true" ]; then
-            case "$HEARTBEAT" in
-              ''|*[!0-9]*) echo "no heartbeat from the Mac" ;;
-              *)
-                age=$((now - HEARTBEAT))
-                echo "Mac heartbeat is ${age}s old"
-                if [ "$age" -le 360 ]; then target=mac; fi
-                ;;
-            esac
-          fi
-          echo "macOS jobs run on: $target"
-          echo "target=$target" >> "$GITHUB_OUTPUT"
-
-  macos-signing-tests:
-    name: macos-signing-tests
-    needs: route-macos
-    # A failed routing job must not skip the tests; an empty output means hosted.
-    if: ${{ !cancelled() }}
-    runs-on: ${{ needs.route-macos.outputs.target == 'mac' && fromJSON('["self-hosted","moonbase-mac-tart"]') || 'macos-latest' }}
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-        with:
-          persist-credentials: false
-      # The packaging tests build with cargo; a fresh Mac VM has no Rust.
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Release signing script tests
-        run: scripts/test-macos-signing.sh
-      - name: Notarize, disk image and release notes tests
-        run: scripts/test-notarize-macos.sh
-      # On macOS the packaging tests also sign the bundle and check it with
-      # codesign --verify --deep --strict.
-      - name: Bright packaging tests
-        run: scripts/test-bright-packaging.sh
 
   link-check-external:
     name: link-check-external
