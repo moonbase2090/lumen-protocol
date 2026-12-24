@@ -28,10 +28,16 @@ pub const DEFAULT_MAX_PAYLOAD: usize = 1 << 20;
 /// unverified length, so its payload is scanned for the start of another frame.
 const UNSEALED_MIN: u8 = 0x80;
 
-/// Bytes kept from the end of the payload read so far: the longest introducer
-/// and the tag less the byte that completes it, and three more to tell whether
-/// a raw `0x9F` continues a UTF-8 sequence.
-const TRIGGER_TAIL: usize = 2 + TAG.len() - 1 + 3;
+/// Most bytes of a trigger that can already be in the payload read so far when
+/// its last byte arrives: the longest introducer and the tag, less that byte.
+const TRIGGER_SPLIT: usize = 2 + TAG.len() - 1;
+
+/// Bytes before a raw `0x9F` that tell whether it continues a UTF-8 sequence.
+const UTF8_BEFORE: usize = 3;
+
+/// Bytes kept from the end of the payload read so far: those a trigger can
+/// start in, and the ones before them that a raw `0x9F` is judged by.
+const TRIGGER_TAIL: usize = TRIGGER_SPLIT + UTF8_BEFORE;
 
 /// Longest Kitty graphics string withheld whole: a protocol chunk of 4096
 /// bytes of encoded data plus room for the marker and control keys before it.
@@ -216,10 +222,11 @@ fn continues_utf8(before: &[u8]) -> bool {
     false
 }
 
-/// Where the first trigger starts in `view`. A raw `0x9F` that continues a
-/// UTF-8 sequence is text, as outside a payload.
-fn find_trigger(view: &[u8]) -> Option<usize> {
-    (0..view.len())
+/// Where the first trigger starts in `view`, at `first` or later. The bytes
+/// before `first` are only what a raw `0x9F` is judged by: one that continues
+/// a UTF-8 sequence is text, as outside a payload.
+fn find_trigger(view: &[u8], first: usize) -> Option<usize> {
+    (first..view.len())
         .find(|&s| is_trigger(&view[s..]) && !(view[s] == 0x9f && continues_utf8(&view[..s])))
 }
 
@@ -366,10 +373,16 @@ impl Detector {
     fn find_payload_trigger(&self, incoming: &[u8]) -> Option<Trigger> {
         let tail_start = self.buf.len().saturating_sub(TRIGGER_TAIL);
         let tail = &self.buf[tail_start..];
+        // A trigger that ends in `incoming` starts no earlier than this. The
+        // bytes before it were searched when they arrived, with the bytes that
+        // came before them. Searching them again here, at the edge of what is
+        // kept, would judge a raw `0x9F` without those bytes, and the answer
+        // would depend on where a read ended.
+        let first = tail.len().saturating_sub(TRIGGER_SPLIT);
         let mut view = Vec::with_capacity(tail.len() + incoming.len());
         view.extend_from_slice(tail);
         view.extend_from_slice(incoming);
-        find_trigger(&view).map(|s| {
+        find_trigger(&view, first).map(|s| {
             if s < tail.len() {
                 Trigger::InBuffer(tail_start + s)
             } else {

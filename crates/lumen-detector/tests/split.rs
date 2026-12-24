@@ -425,3 +425,140 @@ fn a_raw_9f_that_continues_utf8_inside_a_payload_is_text_not_a_trigger() {
         assert_eq!(run(&s, &[at]), want, "split {at}");
     }
 }
+
+/// Chunk lengths that feed `len` bytes `size` at a time.
+fn in_reads_of(size: usize, len: usize) -> Vec<usize> {
+    vec![size; len.saturating_sub(1) / size]
+}
+
+#[test]
+fn a_raw_9f_that_continues_utf8_stays_text_while_the_payload_goes_on() {
+    // `9F` is the last byte of "ß" (C3 9F), the second of U+27CA (E2 9F 8A)
+    // and a later byte of two four-byte sequences. The tag follows it each
+    // time, and then the payload runs on, so the `9F` moves back through the
+    // bytes kept between reads. It is text wherever a read ends.
+    let leads: [&[u8]; 4] = [b"\xc3", b"\xe2", b"\xf0\x9f", b"\xf0\x90\x80"];
+    let after = b"0123456789abcdefghijklmn";
+    for lead in leads {
+        for more in 0..=after.len() {
+            let mut payload = b"text ".to_vec();
+            payload.extend_from_slice(lead);
+            payload.push(0x9f);
+            payload.extend_from_slice(&TAG);
+            payload.extend_from_slice(&after[..more]);
+            let s = frame(b"\x1b_", 0x84, &payload);
+            let want = vec![Event::Frame {
+                kind: 0x84,
+                payload: payload.clone(),
+            }];
+            for size in 1..=s.len() {
+                assert_eq!(
+                    run(&s, &in_reads_of(size, s.len())),
+                    want,
+                    "lead {lead:02x?}, {more} bytes after the tag, reads of {size}"
+                );
+            }
+            for at in 1..s.len() {
+                assert_eq!(
+                    run(&s, &[at]),
+                    want,
+                    "lead {lead:02x?}, {more} bytes after the tag, split {at}"
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn a_raw_9f_after_a_whole_character_still_ends_the_frame_at_every_read_size() {
+    // The sequences before the `9F` are complete, so it is an introducer and
+    // the frame it starts cuts the outer one short, wherever a read ends.
+    let leads: [&[u8]; 4] = [b"a", b"\xc3\xa4", b"\xe2\x82\xac", b"\xf0\x9f\x98\x80"];
+    for lead in leads {
+        let mut before = b"text ".to_vec();
+        before.extend_from_slice(lead);
+        let mut payload = before.clone();
+        payload.extend(frame(b"\x9f", 0x81, b"in"));
+        payload.extend_from_slice(b"0123456789abcdefghijklmn");
+        let s = frame(b"\x1b_", 0x84, &payload);
+        let want = vec![
+            Event::Truncated(before),
+            Event::Frame {
+                kind: 0x81,
+                payload: b"in".to_vec(),
+            },
+            Event::Output(b"0123456789abcdefghijklmn".to_vec()),
+        ];
+        for size in 1..=s.len() {
+            assert_eq!(
+                run(&s, &in_reads_of(size, s.len())),
+                want,
+                "lead {lead:02x?}, reads of {size}"
+            );
+        }
+    }
+}
+
+#[test]
+fn unsealed_payloads_of_look_alike_bytes_match_the_unsplit_result_in_any_chunks() {
+    let pieces: [&[u8]; 12] = [
+        b"text",
+        b"\xc3",
+        b"\xe2",
+        b"\xe2\x9f",
+        b"\xf0",
+        b"\xf0\x9f",
+        b"\xf0\x90\x80",
+        b"\xc3\xa4",
+        b"\x9f",
+        b"\xc2\x9f",
+        b"\x1b_",
+        b"\x84\x00\x00\x00\x02ok",
+    ];
+    let mut raw_c1_and_tag = b"\x9f".to_vec();
+    raw_c1_and_tag.extend_from_slice(&TAG);
+    let mut rng = Rng(0x2545_f491_4f6c_dd1d);
+    let (mut cut_short, mut kept_whole) = (0, 0);
+    for case in 0..4000 {
+        let mut payload = Vec::new();
+        for _ in 0..=rng.below(10) {
+            // Half the pieces are a raw `9F` and the tag, after whatever the
+            // piece before happened to end with.
+            if rng.below(2) == 0 {
+                payload.extend_from_slice(&raw_c1_and_tag);
+            } else {
+                payload.extend_from_slice(pieces[rng.below(pieces.len())]);
+            }
+        }
+        let s = frame(INTRODUCERS[rng.below(3)], 0x84, &payload);
+        let whole = expect_whole(&s);
+        let has_look_alike = payload
+            .windows(raw_c1_and_tag.len())
+            .any(|w| w == raw_c1_and_tag);
+        match whole.first() {
+            Some(Event::Truncated(_)) => cut_short += 1,
+            Some(Event::Frame { .. }) if has_look_alike => kept_whole += 1,
+            _ => {}
+        }
+        let size = 1 + rng.below(12);
+        assert_eq!(
+            run(&s, &in_reads_of(size, s.len())),
+            whole,
+            "case {case}, reads of {size}, stream {s:02x?}"
+        );
+        let mut cuts = Vec::new();
+        let mut left = s.len();
+        while left > 0 && rng.below(4) != 0 {
+            let n = 1 + rng.below(left.min(9));
+            cuts.push(n);
+            left -= n;
+        }
+        assert_eq!(run(&s, &cuts), whole, "case {case}, cuts {cuts:?}");
+    }
+    // Both outcomes must be well represented, or the comparison proves little:
+    // frames that a `9F` and the tag cut short, and frames that hold one as text.
+    assert!(
+        cut_short > 500 && kept_whole > 500,
+        "{cut_short} payloads were cut short and {kept_whole} kept a look-alike as text"
+    );
+}
