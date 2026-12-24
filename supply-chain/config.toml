@@ -4,15 +4,6 @@
 [cargo-vet]
 version = "0.10"
 
-[policy.graphite-core]
-audit-as-crates-io = true
-
-[policy.lumen-term]
-audit-as-crates-io = true
-
-[policy.lunatui-core]
-audit-as-crates-io = true
-
 [policy.portable-pty]
 audit-as-crates-io = true
 
@@ -353,10 +344,6 @@ criteria = "safe-to-deploy"
 version = "0.4.3"
 criteria = "safe-to-deploy"
 
-[[exemptions.graphite-core]]
-version = "0.1.8@git:546e63aa26dd3bf52bac07628dc9629c20140f93"
-criteria = "safe-to-deploy"
-
 [[exemptions.half]]
 version = "2.7.1"
 criteria = "safe-to-deploy"
@@ -471,14 +458,6 @@ notes = "GPU present on macOS (wgpu and pollster); exempted, not reviewed"
 
 [[exemptions.log]]
 version = "0.4.34"
-criteria = "safe-to-deploy"
-
-[[exemptions.lumen-term]]
-version = "0.1.1"
-criteria = "safe-to-deploy"
-
-[[exemptions.lunatui-core]]
-version = "0.1.48@git:e2fadaf9990673ce0ca51915003178d2a37e49e1"
 criteria = "safe-to-deploy"
 
 [[exemptions.macro_rules_attribute]]

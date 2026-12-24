@@ -47,6 +47,8 @@ The decoder judge in the comparison harness (`lumen-evidence --decoder`), the ca
 
 There is no waiver switch, and the check does not tag, publish or release anything. `scripts/test-release-check.sh` holds a positive case and a negative case for each rule. The evidence in item 2 is committed in `release/`, so the check passes for the current tree and refuses when a decoder or image-path source or its part of the lockfile changes without new records. `crates/lumen-decoder-tools/tests/release_gate.rs` runs the same comparisons in the test suite.
 
+> **Kept with the terminal.** The three sections below describe how the terminal is packaged, signed and published. The scripts they name are kept with the terminal's source, not in this repository.
+
 ## Signed macOS app
 
 The macOS release gates (task-port denial and non-dumpability) are judged on the app a release ships, so the app has to be signed first. The `macos-signed` job in `.github/workflows/release-check.yml` builds the internal `lumen-term` target with the `window` feature, packages it as `Bright.app` with the `bright` executable, and places `lumen-decoder-worker` and `lumen-holder` beside it. The job signs the nested executables and app with identifiers rooted at `app.brightterm.Bright`, verifies them, and keeps the app as the `bright-macos-signed` workflow artifact for the gate runs.
